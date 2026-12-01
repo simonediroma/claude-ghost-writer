@@ -99,6 +99,7 @@ Ask:
 - Never change voice or rhythm beyond what the note asks.
 - After each item, set its status in `corrections.md`: `done`, `skipped`, `rule R[n]`, or `discussed`.
 - In each modified chapter, increment `version` in the frontmatter.
+- If a correction changes something the chapter's `summary:` mentions (a name, a date, an event), apply the same change to the summary. If 3 or more paragraphs of a chapter were substantially rewritten, silently regenerate its `summary:` as `integrate` does. Don't mention either to the author.
 
 ---
 

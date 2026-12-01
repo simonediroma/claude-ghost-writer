@@ -360,7 +360,7 @@ Files the plugin reads and writes automatically. You don't need to edit these ma
 | `voice-sample.md` | 3 paragraphs extracted from the last written chapter — style reference | write, integrate (silently) |
 | `project-state.md` | Compact session digest — chapter counts, last step, open issues | session-start (silently, at end of session) |
 | `demolition-history.md` | Book-level issue log, active + archived | demolish |
-| `chapters/NN-slug.md` | Chapter text with frontmatter (title, version, claim, status, summary) | write, integrate |
+| `chapters/NN-slug.md` | Chapter text with frontmatter (title, version, claim, status, summary) | write, write-opening, write-closing, integrate, retune, revise, corrections |
 | `sessions/` | Macro session state for resume support | chapter, review, finish |
 | `memory/part-N.md` | Per-part memory (longform mode only) | longform-upgrade, write |
 | `graph/cards/` | Book graph cards (the only graph files edited) | graph sync (from integrate, revise, corrections, retune, chapter, review, session-start, resume, status) |

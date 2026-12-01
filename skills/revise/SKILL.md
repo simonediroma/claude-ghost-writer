@@ -166,7 +166,7 @@ Ask:
    - `## Continuity Ledger` — add every detail checked, with its canonical value and first-mention chapter
 2. Update `characters/[name].md → Facts` with canonical physical and biographical data (create the section if missing)
 3. If the conventions were inferred, save them to `style-rules.md`. If the author fixed the same kind of thing 3+ times and no rule covers it, propose a new rule (`/ghost-writer:rules add`)
-4. In each revised chapter's frontmatter, set `revised: [date]`; where at least one fix was applied, also increment `version`
+4. In each revised chapter's frontmatter, set `revised: [date]`; where at least one fix was applied, also increment `version`. If a fix changed a name, date or detail that also appears in the chapter's `summary:`, apply the same fix to the summary (silently)
 5. Tell the author:
 
 > Revision complete — [N] fixes applied, [M] left as intentional. Timeline and continuity ledger updated: future revisions will check new chapters against them automatically.

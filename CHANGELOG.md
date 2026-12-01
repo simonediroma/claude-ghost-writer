@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1] — 2026-12-01
+
+### Changed
+
+- **Chapter summaries stay current**: `write-opening` and `write-closing` now write a `summary:` for the introduction and conclusion; `integrate` (3+ paragraphs rewritten) and `retune` (once the author accepts) refresh the chapter's `summary:` along with `voice-sample.md`; `revise` and `corrections` carry name, date and detail fixes into the summary. `longform-upgrade` confirms existing summaries instead of regenerating them; `manuscript-final` maps the arc from the summaries first and reads in full only what they flag (or chapters without one).
+- **`resume`**: explains how it differs from `session-start` (quick answer vs full briefing).
+
 ## [1.9.0] — 2026-11-30
 
 ### Added

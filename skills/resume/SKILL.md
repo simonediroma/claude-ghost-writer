@@ -8,6 +8,8 @@ description: The one command to remember. Run this whenever you open the project
 
 One command. One answer. Where were you, and what do you do now.
 
+**`resume` or `session-start`?** Both work when you open the project. `resume` is the quick answer: one line on where you are, one command for what to do next, at any moment. `/ghost-writer:session-start` is the full briefing from `project-state.md` (what's done, what's pending, open issues, today's recommendation): use it before a longer writing session or after days away.
+
 ---
 
 ## What to read
