@@ -81,6 +81,7 @@ PUBLISH
 
   /ghost-writer:site             Build the book's website for GitHub Pages
   /ghost-writer:gallery          Submit the book to the gallery on claudeghostwriter.com
+  /ghost-writer:export-kdp       KDP Ready Pack for Amazon — PAID service, price shown first
 
 ─────────────────────────────────────────────────────────
 

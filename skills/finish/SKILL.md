@@ -163,3 +163,5 @@ Then say:
 > One thing before you send it anywhere: read it in one sitting, as a reader — not as the author. Every problem you notice in that read is real. Every part that surprises you is also real.
 >
 > The book is done.
+>
+> Ready for Amazon? `/ghost-writer:export-kdp` builds a KDP Ready Pack (paid service, price shown before anything is sent).

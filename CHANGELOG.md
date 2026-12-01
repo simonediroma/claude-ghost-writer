@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] — not to be released before it is tested against the live KDP service
+
+### Added
+
+- **`/ghost-writer:export-kdp`** — KDP Ready Pack, a **paid service** (the skill is free; the price comes from the service and is shown before anything is uploaded). Sources: the author's own interior PDF / EPUB / front cover art placed in the project, the Ghost Writer final manuscript and EPUB, or — for an unfinished book — a temporary manuscript assembled from `chapters/` in outline order. Collects print options, cover texts, listing and the author's own AI-disclosure answer; uploads only after an explicit OK; payment now or later (jobs saved in the git-ignored `kdp/.jobs.json`); downloads and unpacks the pack into `kdp/pack/` and shows every preflight problem with its fix. Helper `kdp_client.py` (standard library) is generated on first use. Never uploads to KDP, never generates cover art, never answers the AI disclosure. `check` expects 39 skills.
+- `resume` and `session-start` report pending KDP jobs (payment pending, pack ready, re-upload needed); `finish`, `manuscript-final` and `help` mention the paid pack in one line.
+- `.gitignore`: `kdp/.jobs.json`, `kdp/.build/`.
+- `PRIVACY.md`: what the optional paid KDP service receives and how long it keeps it.
+
 ## [1.9.1] — 2026-12-01
 
 ### Changed
