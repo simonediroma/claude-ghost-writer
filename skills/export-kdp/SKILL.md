@@ -72,7 +72,7 @@ If `kdp/.job.json` exists, run `python3 kdp_client.py pending` (see **Script**).
 | `awaiting_upload` + `sources_expired` | paid, but the files were deleted before payment arrived — **no extra cost** | re-upload: `python3 kdp_client.py reupload JOB` (checks the files are the same, asks for new links, confirms) |
 | `previewing` | the free preview is being built (a minute or two) | wait: `python3 kdp_client.py wait JOB` → Step 6 |
 | `awaiting_payment` with `preview` | preview ready until `pay_by` | Step 6: open `preview_url`, read out the problems, fix (if `previews_left` > 0) or pay |
-| `awaiting_payment` + `preview_failed` / `preview_limit`, or no preview | files received, payment pending | the `checkout_url` again (Step 7) |
+| `awaiting_payment` + `preview_failed` / `preview_limit` / `preview_rate_limited`, or no preview | files received, payment pending (no preview this time; the pack is not affected) | the `checkout_url` again (Step 7) |
 | `queued` / `processing` | paid, being built (a few minutes) | wait: `python3 kdp_client.py wait JOB --until ready` |
 | `ready` | pack ready, available until the date in `message` | download now (Step 8) |
 | `failed` | problem on the service's side, not the author's; **no extra cost** | the support action with the job id, word for word |
@@ -222,7 +222,7 @@ KDP READY PACK — [title]
   Pack:      [price_now.label] — paid on Stripe only if you want it, now or later
   Upload?    (yes / no)
 ```
-Anything but a clear yes → stop, nothing sent. On yes, the privacy line (see **Files and privacy**) if not said before, then:
+Before the yes, say clearly: *"After the upload you can still replace the **files** (up to 3 free previews), but not the options or the listing: a different trim, paper, font, cover text, description or AI-disclosure answer means a new job."* Anything but a clear yes → stop, nothing sent. On yes, the privacy line (see **Files and privacy**) if not said before, then:
 
 ```bash
 python3 kdp_client.py create --options kdp/.build/options.json \
@@ -235,21 +235,21 @@ python3 kdp_client.py wait JOB --until preview
 ### The preview
 When `wait` returns `awaiting_payment` with a `preview`:
 1. Open `preview_url` in the browser (`python3 kdp_client.py open JOB preview`) and always print the link too: it shows the watermarked pages, the cover and every check.
-2. `python3 kdp_client.py preview JOB` and read out, translated: trim, pages, spine; then **every** problem, errors first, each with its fix — never dropped or merged:
+2. `python3 kdp_client.py preview JOB` and read out, translated: trim, pages, spine, which images were built (`preview.images`; a missing one is explained by a check), the date the preview is deleted (`preview.until`); then **every** problem from `preview.preflight, errors first, each with its fix — never dropped or merged:
    ```
    ❌ Cover — Front art is 180 DPI at 6 × 9 in (minimum 200).
       How to fix: export the art at 1838 × 2775 px or larger and upload it again.
    ⚠️ eBook cover — Art is 1.5:1, cropped to 1.6:1.
       How to fix: …
    ```
-   and the count of checks passed (✅) in one line.
+   and the count of checks passed (✅) in one line. The preview page is in the book's language, but `message` / `fix` are in English: always translate them.
 3. Ask what to do:
-   - **Fix and preview again** (only while `previews_left` > 0; say how many are left): help the author fix **their** files (never the pack's files; the manuscript through the normal Ghost Writer skills, then re-assemble or re-export), then `python3 kdp_client.py fix JOB --file ...` (the full list of files, sent again) and `wait JOB --until preview` → back to point 1. A job's options and listing can't be changed: a different trim, paper, font or listing text means a new job (with its own free previews) — say so before the author fixes.
+   - **Fix and preview again** (only while `previews_left` > 0; say how many are left): help the author fix **their** files (never the pack's files; the manuscript through the normal Ghost Writer skills, then re-assemble or re-export), then `python3 kdp_client.py fix JOB --file ...` (the full list of files, sent again) and `wait JOB --until preview` → back to point 1. Options and listing stay as sent: a different trim, paper, font or listing text means a new job (with its own free previews) — remind the author before they fix.
    - **Get the pack** → Step 7.
    - **Later** → the job is saved; the preview and the files stay until `pay_by`.
 
 `previews_left` = 0 → no more fixes on this job: pay as it is, or start a new job (a new job is a new payment if paid).
-No `preview` (`preview_failed`, `preview_limit`, or a service without previews) → say the `message` and go to Step 7: the pack is built as usual.
+No `preview` → say the `message` and go to Step 7, the pack is built as usual: `preview_failed` (preview couldn't be built), `preview_limit` (3 previews used), `preview_rate_limited` (too many previews from this connection today: no preview this time, payment still works).
 
 ---
 
@@ -297,11 +297,11 @@ Each link in that email works on any computer while the pack exists. A pack olde
 
 ## Script: kdp_client.py
 
-If `kdp_client.py` doesn't exist in the project root, generate it now: **standard library only** (`urllib.request`, `json`, `hashlib`, `zipfile`, `argparse`, `re`, `shutil`, `time`, `html.parser`, `webbrowser`), Python 3.9+. `pypdf` or `pymupdf` optional, only for `pdfinfo`. It must:
+If `kdp_client.py` doesn't exist in the project root, generate it now: **standard library only** (`urllib.request`, `json`, `hashlib`, `zipfile`, `argparse`, `re`, `shutil`, `time`, `webbrowser`), Python 3.9+. `pypdf` or `pymupdf` optional, only for `pdfinfo`. It must:
 
 - Resolve `API` as in **Service address**; send `Accept: application/json`, `User-Agent: ghost-writer-export-kdp`, and the job token as `Authorization: Bearer <token>` on job calls. Never print the token. Timeout 60 s (600 s for uploads).
 - Store jobs in `kdp/.job.json` (`{"jobs": [{job_id, token, created, title, status, reason, checkout_url, pay_by, preview_url, previews_left, downloaded, files: [{role, name, path, sha256, size}]}]}`), written atomically (temp file + rename), refusing to write if git doesn't ignore it.
-- On HTTP errors print `ERROR <status> <error>` with a plain explanation and exit 1: connection errors → service unreachable; `404 not_found` on a job → unknown job or wrong token (the local record may be from another server); `409 status_<s>` → the job is now `<s>`, run `status`; `409 preview_limit` → no free previews left, pay or start a new job; `400 missing_upload:<name>` → that file didn't arrive, run `upload`; `400 bad_file_size:<name>` → empty or over 5 GB; `400 bad_email` → not an email address; `429 rate_limited` → try again in an hour.
+- On HTTP errors print `ERROR <status> <error>` with a plain explanation and exit 1: connection errors → service unreachable; `404 not_found` on a job → unknown job or wrong token (the local record may be from another server); `409 status_<s>` → the job is now `<s>`, run `status`; `409 preview_limit` → no free previews left, pay or start a new job; `400 missing_upload:<name>` → that file didn't arrive, run `upload`; `400 bad_file_size:<name>` → empty or over 5 GB; `400 bad_email` → not an email address; `429 rate_limited` → too many requests from this connection (new jobs: 10 per hour; recovery: per hour), try again later — print the service's `message`.
 - Print, for every status it receives, `status`, `reason`, `message`, `action`, and when present `checkout_url`, `pay_by`, `preview_url`, `previews_left`, `preview` (and `error` when `failed`, as a detail for support) — never hide them.
 - `pending` shows each `expired` job once, then leaves it out; downloaded jobs are left out too.
 
@@ -314,10 +314,10 @@ Subcommands:
 | `create --options F --file role=PATH ...` | roles `manuscript`, `pdf`, `epub`, `cover`; refuses `manuscript` + `pdf` together; renames to the fixed names; `POST /jobs {options, files:[{name,size}]}`; saves the job (incl. `checkout_url`) **before** uploading; `PUT` each file to its `uploads[].url` (body = bytes, `Content-Length`); `POST /jobs/:id/uploaded` |
 | `upload JOB` | `POST /jobs/:id/upload-urls`, `PUT` each file, then `POST /jobs/:id/uploaded` |
 | `reupload JOB [--accept-changes]` | like `upload`, for `sources_expired`; checks each stored `sha256` first and, if a file changed or is missing, lists them and exits 2 without sending: the author decides (restore the original, send the current one with `--accept-changes`, or stop) |
-| `fix JOB --file role=PATH ...` | after a preview, unpaid, `previews_left` > 0: `POST /jobs/:id/upload-urls {files:[{name,size}]}` (the new list replaces the old one; the old files and preview are deleted), `PUT` each file, `POST /jobs/:id/uploaded` → `previewing`; updates the stored files and hashes |
+| `fix JOB --file role=PATH ...` | after a preview, unpaid, `previews_left` > 0: `POST /jobs/:id/upload-urls {files:[{name,size}]}` → `{uploads, previews_left}` (the new list replaces the old one; the old files and preview are deleted; `409 preview_limit` / `status_<s>` → no more fixes), `PUT` each file, `POST /jobs/:id/uploaded` → `previewing`; updates the stored files and hashes |
 | `status [JOB]` / `pending` | `GET /jobs/:id` for one job / every job not `downloaded` and not `expired`; updates `.job.json` |
-| `wait JOB [--until preview\|ready] [--interval 15] [--timeout 900]` | polls `GET /jobs/:id`, prints each change; `preview` stops at `awaiting_payment` (with or without a preview); both stop at `ready`, `failed`, `expired`, `awaiting_upload`, or timeout |
-| `preview JOB` | prints `preview` (trim, pages, spine, errors, warnings, `previews_left`, `pay_by`) and the list of checks: from `preview.preflight` if the JSON has it, else from the `preview_url` page (`<li class="error\|warn\|ok">` items: icon, area, message, "How to fix" text), errors first |
+| `wait JOB [--until preview\|ready] [--interval 15] [--timeout 900]` | polls `GET /jobs/:id` (every 5 s while `previewing`), prints each change; `preview` stops at `awaiting_payment` (with or without a preview); both stop at `ready`, `failed`, `expired`, `awaiting_upload`, or timeout |
+| `preview JOB` | `GET /jobs/:id` → prints `preview` (trim, pages, `spine_in`, errors, warnings, `images`, `until`), `previews_left`, `pay_by`, then every `preview.preflight` line (icon, area, message, fix), errors first, then warnings, then ok. Never scrapes the preview page. `preview` null → prints the status and `reason` |
 | `open JOB preview\|checkout` | opens `preview_url` / `checkout_url` with `webbrowser` and prints it (no browser → just the link) |
 | `download JOB` | `POST /jobs/:id/download-link`, downloads, unpacks into `kdp/` (rejecting absolute or `..` paths; earlier `print/`, `ebook/`, `CHECKLIST.md`, `metadata.json`, `report.json` moved to `kdp/pack-previous/` first), prints the report: every `report.json → preflight` line (icon, area, message, `fix`), errors first |
 | `report [PATH]` | prints the report of an already unpacked pack (default `kdp/report.json`) |
