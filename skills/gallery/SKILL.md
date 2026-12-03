@@ -165,7 +165,7 @@ Give the link to the author and tell them to: check the fields, drag the cover i
 Save to `book.config.json`:
 
 ```json
-"gallery": {"slug": "<slug>", "pr_url": "<url or null>", "issue_url": "<url or null>", "submitted": "YYYY-MM-DD"}
+"gallery": {"slug": "<slug>", "pr_url": "<url or null>", "issue_url": "<url or null>", "submitted": "YYYY-MM-DD", "badge": null}
 ```
 
 Tell the author:
@@ -175,9 +175,36 @@ Delete the temporary folder.
 
 ---
 
+## Step 5 — The badge (optional)
+
+Offer it once, after sending:
+
+> Do you want the "Written with Ghost Writer" badge on your book's [README / website]? It links to claudeghostwriter.com.
+
+Show the badge and the exact change first; apply it only after a yes. Never commit or push it without being asked.
+
+```markdown
+[![Written with Ghost Writer](https://claudeghostwriter.com/badge/written-with-ghost-writer.svg)](https://claudeghostwriter.com/)
+```
+
+```html
+<a href="https://claudeghostwriter.com/"><img src="https://claudeghostwriter.com/badge/written-with-ghost-writer.svg" alt="Written with Ghost Writer" width="200" height="40"></a>
+```
+
+Dark backgrounds: `written-with-ghost-writer-dark.svg`.
+
+- **README** (`README.md` in the book root, the page GitHub shows for the repository): put the Markdown line right under the first heading. If there is no README and the repository is public, offer a short one: title, badge, the gallery description, the links.
+- **Book website** built with `/ghost-writer:site`: the page already has the badge in its footer (`site.yaml → badge`). Nothing to do unless the author turned it off.
+- **Other websites** (store page, blog, newsletter): give the HTML snippet to copy.
+
+Save the answer in `book.config.json → gallery.badge` (`"readme"`, `"site"`, `"declined"`…), so an update does not ask again.
+
+---
+
 ## Never
 
 - Send anything without the author's yes to the three confirmations and to the final "send it".
 - Push to `main` of the website repository, or force-push.
 - Add affiliate or tracking links, or invent links that do not exist.
 - Publish spoilers the author did not approve.
+- Add the badge anywhere without the author's yes.

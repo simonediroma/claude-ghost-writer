@@ -23,6 +23,7 @@ The author approves every text on the page. Nothing is published without them.
 | Characters / People / Key ideas | `featured` is not empty | `site.yaml → featured`; with `id`, the card links to the graph |
 | Podcast | MP3s exist | `podcast/scripts/episode-NN.md` (title, description) + `podcast/episodes/*.mp3` + `podcast/feed.xml` |
 | Graph | `graph/` exists | `graph/cards/**` (`/ghost-writer:graph`), optionally limited to the first N chapters |
+| Footer | always | author, year, and the **Written with Ghost Writer** badge linking to https://claudeghostwriter.com/ (`site.yaml → badge`, default `true`) |
 
 The section title for featured entries follows the preset (fiction, fable, children's book → characters; biography → people; essay, manual → key ideas); `featured_title` overrides it.
 
@@ -57,6 +58,7 @@ Draft each block in the book's language and in the author's voice (`author_voice
    - Ask: *"The graph tells the whole book. Do you want to show it all, or only up to a chapter (for serial publication)?"* → `graph.up_to_chapter` (cards, facts and events beyond that chapter are left out; unsourced open points and notes are hidden).
    - `graph.start`: 6–8 cards to start from (default: the most connected).
    - `title`, `text`, `spoiler`, `open_notice` have defaults in the book's language: change them only if the author wants.
+7. **Badge**: the footer shows the "Written with Ghost Writer" badge, linked to claudeghostwriter.com. Say it once; `badge: false` removes it, `badge: dark` uses the dark version (for dark backgrounds).
 
 Write `site.yaml` (start from `python3 build_site.py --init` if it does not exist):
 
@@ -81,6 +83,7 @@ graph:
   search_placeholder: "Search: Tom, eWatch…"   # optional
 colors: {accent: "#6ee7a0", background: "#0e1116"}   # optional
 labels: {}                          # optional: override any interface label
+badge: true                         # footer badge: true (light), dark, or false
 output: docs
 ```
 
@@ -92,6 +95,8 @@ output: docs
 python3 build_site.py --check     # validates site.yaml, featured ids, files; writes nothing
 python3 build_site.py             # writes docs/index.html, copies cover, download, episodes, feed.xml
 ```
+
+**Badge, without external requests from the page.** The build downloads the badge once from `https://claudeghostwriter.com/badge/<file>` into `docs/<file>` — `<file>` is `written-with-ghost-writer.svg`, or `written-with-ghost-writer-dark.svg` with `badge: dark` — and the footer shows `<a href="https://claudeghostwriter.com/"><img src="<file>" alt="Written with Ghost Writer" width="200" height="40"></a>`. If `docs/<file>` already exists, it is reused; if the download fails, the footer shows the text link "Written with Ghost Writer" instead and the build warns. Never point the image at the remote address.
 
 It stops on graph errors (run `python3 graph.py build`), on template placeholders without a value; it warns about a missing cover, a missing download file, a featured `id` not in the graph, an empty `podcast.base_url`, a site over 900 MB.
 
@@ -120,6 +125,7 @@ The site is a derived file: it never asks for confirmation once `site.yaml` is a
 - After new podcast episodes, the podcast skill runs it too.
 - Texts: change `site.yaml` (through this skill), then rebuild.
 - For serial publication, raise `graph.up_to_chapter` when a new chapter goes public.
+- A `build_site.py` generated before plugin 1.9.2 has no footer badge (no `badge` in the script): update it as described in Step 3, tell the author, then rebuild.
 
 Tell the author when `docs/` changed and needs a commit + push to go live.
 

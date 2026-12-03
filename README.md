@@ -164,7 +164,7 @@ Free and open source by default: [Piper](https://github.com/OHF-Voice/piper1-gpl
 
 | Command | What it does |
 |---|---|
-| `/ghost-writer:site` | Builds the book's website for GitHub Pages: opening, the book + download, characters or key ideas, podcast episodes, explorable graph |
+| `/ghost-writer:site` | Builds the book's website for GitHub Pages: opening, the book + download, characters or key ideas, podcast episodes, explorable graph, "Written with Ghost Writer" badge in the footer |
 
 See [Book Website](#book-website) below.
 
@@ -172,7 +172,7 @@ See [Book Website](#book-website) below.
 
 | Command | What it does |
 |---|---|
-| `/ghost-writer:gallery` | Submits the book to the gallery on [claudeghostwriter.com](https://www.claudeghostwriter.com/books/): drafts the entry with you (title, genres, description, links, cover), validates it, then opens a pull request on the website repository with the GitHub CLI — or a pre-filled issue without it |
+| `/ghost-writer:gallery` | Submits the book to the gallery on [claudeghostwriter.com](https://www.claudeghostwriter.com/books/): drafts the entry with you (title, genres, description, links, cover), validates it, then opens a pull request on the website repository with the GitHub CLI — or a pre-filled issue without it. Then offers the "Written with Ghost Writer" badge for the book's README |
 
 ---
 
@@ -376,7 +376,7 @@ Files the plugin reads and writes automatically. You don't need to edit these ma
 
 ## Written with Ghost Writer
 
-Finished a book? Add it to the [gallery](https://claudeghostwriter.com/books/) with `/ghost-writer:gallery`, and put the badge on your book's website or repository:
+Finished a book? Add it to the [gallery](https://claudeghostwriter.com/books/) with `/ghost-writer:gallery`, and put the badge on your book's website or repository. `/ghost-writer:gallery` offers to add it to your README; `/ghost-writer:site` puts it in the footer of the book's website.
 
 [![Written with Ghost Writer](https://claudeghostwriter.com/badge/written-with-ghost-writer.svg)](https://claudeghostwriter.com/)
 
