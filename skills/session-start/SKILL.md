@@ -133,3 +133,9 @@ Safety net for chapters changed outside the writing cycle (for example edited by
 - **TO ANALYZE / TO RE-ANALYZE** listed → run the **Sync** procedure of `/ghost-writer:graph` before anything else, then continue; show only its one-line report.
 - **SUSPENDED** listed → mention it in one line: *"Graph: chapter N is back in progress — its cards stay at v[X] until it is complete again."*
 - Up to date, not created yet, or PyYAML missing → say nothing.
+
+---
+
+## KDP Ready Pack Check
+
+Only if `kdp/.job.json` exists. Run the **KDP Ready Pack Check** of `/ghost-writer:resume` (same lines, same rules: never show the token, say nothing if the service is unreachable or nothing is pending) and put its lines right after the open sessions, before the brief.

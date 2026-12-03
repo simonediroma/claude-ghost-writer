@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] — not to be released before an end-to-end test against the live KDP service
+
+### Added
+
+- **`/ghost-writer:export-kdp`** — KDP Ready Pack, a **paid service** (the skill is free; the price comes from the service's `GET /pricing` and is shown, with an OK, before anything is sent). Checks the book is finished (warns, never blocks), collects print options and the author's front art, drafts the listing and the AI disclosure **with** the author (only the author's answers are sent), uploads after a second OK, then shows the **free preview** (watermarked pages, cover, every problem with its fix) and lets the author fix and re-upload up to 3 times before paying on Stripe. Payment can come later: jobs are saved in the git-ignored `kdp/.job.json`. Downloads and unpacks the pack into `kdp/`, shows every preflight problem and `CHECKLIST.md`, and tells the author the pack also arrives by email with a link valid for 12 months. `export-kdp recover` asks the service to email the links of every paid pack again. Helper `kdp_client.py` (standard library) is generated on first use. Never uploads to KDP, never generates cover art, never answers the AI disclosure. `check` expects 39 skills.
+- `resume` and `session-start` report pending KDP jobs (preview ready, payment pending, pack ready, re-upload needed); `finish`, `manuscript-final` and `help` mention the paid pack in one line.
+- `.gitignore`: `kdp/.job.json`, `kdp/.build/`.
+- `PRIVACY.md`, `TERMS.md`: what the optional paid KDP service receives (files, Stripe email), how long it keeps it, and that publishing on KDP stays the author's responsibility.
+
 ## [1.9.2] — 2026-12-03
 
 ### Added

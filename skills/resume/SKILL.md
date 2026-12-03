@@ -95,3 +95,17 @@ Safety net for chapters changed outside the writing cycle (for example edited by
 - **TO ANALYZE / TO RE-ANALYZE** listed → run the **Sync** procedure of `/ghost-writer:graph` before anything else, then continue; show only its one-line report.
 - **SUSPENDED** listed → mention it in one line: *"Graph: chapter N is back in progress — its cards stay at v[X] until it is complete again."*
 - Up to date, not created yet, or PyYAML missing → say nothing.
+
+---
+
+## KDP Ready Pack Check
+
+Only if `kdp/.job.json` exists (a paid pack was started with `/ghost-writer:export-kdp`). Run `python3 kdp_client.py pending` silently (if `kdp_client.py` is missing, read the local record in `kdp/.job.json` instead; never show the token). For each job, add **one line** to WAITING — it takes priority over the writing recommendation only when the pack is ready, a preview is waiting or a payment is pending:
+- `previewing` → *"KDP pack: free preview being built → `/ghost-writer:export-kdp status`."*
+- `awaiting_payment` with a preview → *"KDP pack: free preview ready until [pay_by] — look at it, fix or pay → `/ghost-writer:export-kdp status`."*
+- `awaiting_payment` without a preview → *"KDP pack: payment pending — [checkout_url] (pay by [pay_by])."*
+- `ready` (not downloaded) → *"KDP pack ready → `/ghost-writer:export-kdp download`."*
+- `awaiting_upload` → *"KDP pack waiting for your files → `/ghost-writer:export-kdp status`."* (with `sources_expired`: *"paid — re-upload the same files, no extra cost"*)
+- `queued` / `processing` → *"KDP pack being prepared."*
+- `failed` / `expired` → the service's message in one line → `/ghost-writer:export-kdp status`.
+Service unreachable or no pending job → say nothing. Never present the pack as free: only the preview is.

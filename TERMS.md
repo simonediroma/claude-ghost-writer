@@ -1,6 +1,6 @@
 # Terms of Service — Ghost Writer
 
-_Last updated: November 24, 2026_
+_Last updated: December 3, 2026_
 
 ## License
 
@@ -13,6 +13,10 @@ The plugin is provided "as is", without warranty of any kind. The author is not 
 ## Your content
 
 You own everything you write with the plugin. The author claims no rights over your books, chapters, notes or exports. You are responsible for the content you create and publish, including respecting copyright and third-party rights.
+
+## Optional paid service
+
+`/ghost-writer:export-kdp` uses the KDP Ready Pack, a paid service run by the Ghost Writer author. The price is shown before anything is sent; payment is processed by Stripe under its terms. The pack helps you prepare files for Amazon KDP: publishing on KDP, and the answers you give there (including the AI disclosure), remain your responsibility.
 
 ## Claude and third-party services
 

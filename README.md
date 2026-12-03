@@ -168,6 +168,14 @@ Free and open source by default: [Piper](https://github.com/OHF-Voice/piper1-gpl
 
 See [Book Website](#book-website) below.
 
+### Amazon KDP — paid service, optional
+
+| Command | What it does |
+|---|---|
+| `/ghost-writer:export-kdp` | **Paid service** (the skill is free, the pack is paid — the price is shown before anything is sent). Builds a KDP Ready Pack from the book or from your own PDF / EPUB / front cover art: print-ready paperback interior, full wrap cover, optimised Kindle EPUB, eBook cover, listing metadata, a preflight report with a fix for every problem, and an upload checklist. A free watermarked preview comes first (fix and preview again up to 3 times); you pay only for the pack, now or later. The pack also arrives by email with a link valid for 12 months; `/ghost-writer:export-kdp recover` sends your links again. It never uploads to KDP, never generates cover art and never answers the AI disclosure for you |
+
+Without the paid pack, `/ghost-writer:export-epub`, `/ghost-writer:export-pdf` and the free guide [Publish on Amazon KDP](https://www.claudeghostwriter.com/guides/publish-on-amazon-kdp/) cover the manual path.
+
 ### Gallery — optional
 
 | Command | What it does |
