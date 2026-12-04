@@ -4,7 +4,7 @@ description: KDP Ready Pack — a PAID service (the skill is free, the pack is p
 
 # Skill: Export KDP (KDP Ready Pack — paid service)
 
-> **Language**: `book.config.json → language`. Author may write in any language; always reply in the configured one. Default: English. Messages, actions and fixes that come from the service are in English: show them **translated, complete, never summarised away** — but when an `action` names an API route (`POST /jobs/:id/...`), say the author's command instead: download link → `/ghost-writer:export-kdp download`; upload or fix files → `/ghost-writer:export-kdp status` (this skill does the calls).
+> **Language**: `book.config.json → language`. Author may write in any language; always reply in the configured one. Default: English. Messages, actions and fixes that come from the service are in English: show them **translated, complete, never summarised away** — but when an `action` names an API route (`POST /jobs/:id/...`), say the author's command instead: download link → `/ghost-writer:export-kdp download`; upload or fix files → *"correct your files, then I send them again"* (the fix step of Step 6, done by this skill; from a later session: `/ghost-writer:export-kdp`, which resumes the job). The preview page says "we keep nothing" if you don't buy: the files are deleted, the job record (no files) stays 30 days — use the skill's privacy line.
 
 Usage:
 - `/ghost-writer:export-kdp` — pending jobs first, then the full flow (book check → price and OK → options, cover, listing, AI disclosure → upload → free preview → fix or pay → pack)
@@ -46,14 +46,16 @@ and stop. Never fall back to building the pack locally.
 |---|---|---|
 | `kdp/.job.json` | **no** | jobs: id, token, checkout link, status, preview link, the sources sent (paths + sha256) |
 | `kdp/.build/` | **no** | temporary manuscript, request options, downloaded zip |
+| `kdp/pack-previous/` | **no** | the pack replaced by the last download |
 | `kdp/print/`, `kdp/ebook/`, `kdp/CHECKLIST.md`, `kdp/metadata.json`, `kdp/report.json` | author's choice | the unpacked KDP Ready Pack |
 | `kdp/` (anything else) | yes | the author's own files: `interior.pdf`, `book.epub`, `cover-front.jpg`… |
 | `book.config.json → kdp` | yes | preferences (trim, paper, font…) — **never** the token |
 
-On first run make sure the project `.gitignore` contains these two lines (append them if missing, say so in one line):
+On first run make sure the project `.gitignore` contains these lines (append them if missing, say so in one line):
 ```
 kdp/.job.json
 kdp/.build/
+kdp/pack-previous/
 ```
 Then run `git check-ignore -q kdp/.job.json` (in a git repository): if it isn't ignored, stop and fix `.gitignore` before writing the file.
 
@@ -75,11 +77,10 @@ If `kdp/.job.json` exists, run `python3 kdp_client.py pending` (see **Script**).
 | `awaiting_payment` + `preview_failed` / `preview_limit` / `preview_rate_limited`, or no preview | files received, payment pending (no preview this time; the pack is not affected) | the `checkout_url` again (Step 7) |
 | `queued` / `processing` | paid, being built (a few minutes) | wait: `python3 kdp_client.py wait JOB --until ready` |
 | `ready` | pack ready, available until the date in `message` | download now (Step 8) |
-| `ready`, already downloaded | the pack is in `kdp/` | download again if files are missing: `/ghost-writer:export-kdp download` |
 | `failed` | problem on the service's side, not the author's; **no extra cost** | the support action with the job id, word for word |
 | `expired` | per `reason`: `unpaid`, `never_uploaded`, `pack_expired` | the `action` (for `unpaid` it includes a link to pay anyway) |
 
-`pending` leaves out downloaded jobs; `/ghost-writer:export-kdp download` still works on them while the pack exists. `/ghost-writer:export-kdp status` stops here. With no argument, if a job is pending ask whether to continue with it or start a new pack (a new pack is a new payment: say so).
+`pending` leaves out downloaded jobs; `/ghost-writer:export-kdp download` still downloads them again while the pack exists. `/ghost-writer:export-kdp status` stops here. With no argument, if a job is pending ask whether to continue with it or start a new pack (a new pack is a new payment: say so).
 
 A job missing from `kdp/.job.json` (other computer, deleted project) can't be resumed from here: point to `/ghost-writer:export-kdp recover` for paid packs.
 
@@ -89,7 +90,7 @@ A job missing from `kdp/.job.json` (other computer, deleted project) can't be re
 
 Read `outline.md` (chapter statuses) and look for `manuscript/[title]-final.md`.
 
-- **Finished** — every chapter `complete` and the final manuscript exists and is newer than every chapter file → say it in one line and go on.
+- **Finished** — every chapter `complete` and the final manuscript exists and is not older than any chapter file (compare `git log -1 --format=%ct` per file in a git repository, else modification times; equal counts as up to date) → say it in one line and go on.
 - **Final manuscript missing or older than a chapter** → recommend `/ghost-writer:finish` (or `/ghost-writer:manuscript-final`) first: the pack is built from what is sent, and a corrected pack is a new payment.
 - **Chapters not `complete`** → name them once (*"Chapters 3 and 5 are still draft"*) and recommend finishing first.
 
@@ -127,7 +128,7 @@ Look for, in this order, and propose a plan the author confirms:
 
 Rules: **one** interior source (own PDF *or* manuscript, never both: the service ignores the PDF when a manuscript is sent); at most one EPUB and one front art. Formats decide what is needed: eBook → manuscript (or own EPUB) + front art; paperback → interior (manuscript or own PDF) + front art. With only an own interior PDF and no EPUB, the eBook can't be built: say so. Missing pieces are allowed: the service delivers the rest and lists what's missing with its fix — tell the author beforehand what will be missing.
 
-Files are sent under fixed names: manuscript `[slug]-final.md`, `interior.pdf`, `book.epub`, `cover-front.[ext]`. Front art: `python3 kdp_client.py imginfo FILE --trim 6x9` — show its size in pixels and the DPI it gives at the trim size (300 needed; e.g. 6 × 9 needs ≥ 1838 × 2775 px; under 200 DPI is an error). Also its ratio: the eBook cover is 1.6:1 (1600 × 2560 px); other ratios are cropped. Say it now so the author can swap the file before the preview.
+Files are sent under fixed names: manuscript `[slug]-final.md` (`slug` = the final manuscript's file name without `-final.md`, or the title in `book.config.json` lowercased with non-letters as `-`), `interior.pdf`, `book.epub`, `cover-front.[ext]`. Front art: `python3 kdp_client.py imginfo FILE --trim 6x9` — show its size in pixels and the DPI it gives on the front panel **with wrap bleed** (trim + 0.125 in wide, + 0.25 in high: what the service measures; 300 needed, e.g. 6 × 9 → 6.125 × 9.25 in needs ≥ 1838 × 2775 px; under 200 DPI is an error). Also its ratio: the eBook cover is 1.6:1 (1600 × 2560 px); other ratios are cropped. Say it now so the author can swap the file before the preview.
 
 ---
 
@@ -176,13 +177,13 @@ Draft each field from `book.config.json`, `outline.md`, `book-memory.md` and the
 |---|---|
 | Title, subtitle | From `book.config.json` / the manuscript. Warn: hard to change after publishing |
 | Author | As on the cover. Series only if the author says so |
-| Back cover text | (paperback) 100–150 words drawn from the approved description |
-
-**The listing wins.** The service prints title, subtitle and author from the listing on the title page, copyright page, running heads, spine and back cover; the manuscript's own title block (`# Title`, `### Subtitle`, `*Author*`) is replaced. Compare them before going on: if they differ, show both and ask which is right. If it's the listing, go on (the manuscript can be fixed later with the Ghost Writer skills); if it's the manuscript, change the listing. The front art must carry the same title and author: ask the author to check.
 | Description | 150–300 words, ≤ 4,000 characters including tags. Hook, stakes or promise, who it's for. No spoilers, reviews, price, "best-seller". Tags allowed: `<b> <i> <em> <u> <br> <p> <h4> <h5> <h6> <ul> <ol> <li>` |
+| Back cover text | (paperback) 100–150 words drawn from the approved description |
 | Keywords | up to 7 phrases, ≤ 50 characters each — phrases readers type, not single words, not title words, no author names, no "Kindle", no "free" |
 | Categories | 3 Amazon browse paths (e.g. *Literature & Fiction › Literary Fiction*), one line each on why |
 | Language | `book.config.json → language` |
+
+**The listing wins.** The service prints title, subtitle and author from the listing on the title page, copyright page, running heads, spine and back cover; the manuscript's own title block (`# Title`, `### Subtitle`, `*Author*`) is replaced. Compare them before going on: if they differ, show both and ask which is right. If it's the listing, go on (the manuscript can be fixed later with the Ghost Writer skills); if it's the manuscript, change the listing. The front art must carry the same title and author: ask the author to check.
 
 ### AI disclosure — the author's decision, never yours
 KDP asks it separately for **text**, **images** and **translations**:
@@ -201,12 +202,12 @@ Royalties on amazon.com — eBook 70% for list prices $2.99–$12.99 (minus ≈ 
 
 ## Step 6 — Summary, upload, free preview
 
-Write the request to `kdp/.build/options.json` (keys exactly as below; leave out any key whose value is `null` or `""`: `isbn` only with `isbn_source: "own"`, `cover_bg` only if the author chose one):
+Write the request to `kdp/.build/options.json` (keys exactly as below; `print_toc: null` in the config becomes the preset default, `true` or `false`; leave out any key whose value is `null` or `""`: `isbn` only with `isbn_source: "own"`, `cover_bg` only if the author chose one):
 ```json
 {
   "formats": [...], "trim": "...", "paper": "...", "bleed": false, "finish": "...",
   "font": "...", "font_size": 11, "leading": 15, "running_heads": true, "print_toc": false,
-  "dedication": "...", "isbn": null, "isbn_source": "kdp", "year": 2026, "edition": "...",
+  "dedication": "...", "isbn": null, "isbn_source": "kdp", "year": 2026, "edition": null,
   "author_line": "...", "author_bio": "...", "back_text": "...", "cover_bg": "#1d2b3a",
   "ai_disclosure": {"text": "...", "images": "...", "translations": "..."},
   "metadata": {"title": "...", "subtitle": "...", "author": "...", "series": "...",
@@ -269,7 +270,7 @@ Never pay or fill in the checkout for the author. Then `python3 kdp_client.py wa
 
 ## Step 8 — Download, report, checklist
 
-When `ready`: `python3 kdp_client.py download JOB` — gets a fresh 24 h link (`POST /jobs/:id/download-link`), saves the zip in `kdp/.build/`, unpacks it into `kdp/` (an earlier pack there is first moved to `kdp/pack-previous/`), sets `downloaded: true`, and prints the report. Then show:
+When `ready`: `python3 kdp_client.py download JOB` — gets a fresh 24 h link (`POST /jobs/:id/download-link`), saves the zip in `kdp/.build/`, unpacks it into `kdp/` (an earlier, different pack there is first moved to `kdp/pack-previous/`), sets `downloaded: true`, and prints the report. Then show:
 
 1. **Every** preflight problem from `kdp/report.json → preflight`, errors first, each with its fix, translated (same format as the preview).
 2. The count of checks passed (✅), in one line.
@@ -310,7 +311,11 @@ If `kdp_client.py` doesn't exist in the project root, generate it now: **standar
 - Service contract: `POST /jobs` → `201 {job_id, job_token, uploads: [{name, url}], checkout_url, price}`. `POST /jobs/:id/upload-urls` → `{uploads, previews_left}` (`previews_left` before this upload; it drops by one after `/uploaded`). Upload = `PUT` the bytes to `uploads[].url` with `Content-Length` only — **no** `Authorization` header (the URL is signed). `POST /jobs/:id/download-link` → `{download_url, expires_in}`; the download is a plain `GET`, no token. `GET /jobs/:id`, `POST /jobs/:id/uploaded` → the status object.
 - On HTTP errors print `ERROR <status> <error>` with a plain explanation and exit 1: connection errors → service unreachable; `404 not_found` on a job → unknown job or wrong token (the local record may be from another server); `409 status_<s>` → the job is now `<s>`, run `status`; `409 preview_limit` → no free previews left, pay or start a new job; `400 missing_upload:<name>` → that file didn't arrive, run `upload`; `400 bad_file_size:<name>` → empty or over 5 GB; `400 bad_email` → not an email address; `429 rate_limited` → too many requests (new jobs: 10 per hour per connection; free previews: 15 per day; recovery: 3 per address and 10 per connection per hour), try again later — print the service's `message`.
 - Print, for every status it receives, `status`, `reason`, `message`, `action`, and when present `checkout_url`, `pay_by`, `preview_url`, `previews_left`, `preview` (and `error` when `failed`, as a detail for support) — never hide them.
-- `pending` shows each `expired` job once, then leaves it out; downloaded jobs are left out too.
+- `pending` shows each `expired` job once (stored flag `expired_shown: true`), then leaves it out; downloaded jobs are left out too. `status` with no JOB = `pending`.
+- When a status no longer carries `checkout_url` / `pay_by` (paid), clear them in `.job.json`.
+- Preflight lines (preview and `report.json → preflight`) are `{area, level, message, fix}`, `level` = `error` / `warn` / `ok` → ❌ / ⚠️ / ✅. `report.json` also holds `ok`, `ebook_built_from_manuscript`, `ebook`, `interior`, `print`, `cover`: print a one-line summary of those, then the preflight.
+- The zip has no top-level folder: `print/`, `ebook/`, `CHECKLIST.md`, `metadata.json`, `report.json`.
+- `preview_url` carries its own view parameter (`t=`), not the job token: it may be shown and opened.
 
 Subcommands:
 | Command | Does |
@@ -320,16 +325,16 @@ Subcommands:
 | `pdfinfo FILE` | page size in inches, page count, matching KDP trim (± 0.01 in; with or without bleed) |
 | `imginfo FILE [--trim 6x9]` | pixel size read from the PNG / JPEG header (standard library; TIFF only with Pillow, else "size unknown, the preview will check it"), the DPI it gives at the trim (300 needed, under 200 is an error), and its ratio vs the eBook's 1.6:1 |
 | `create --options F --file role=PATH ...` | roles `manuscript`, `pdf`, `epub`, `cover`; refuses `manuscript` + `pdf` together; renames to the fixed names; `POST /jobs {options, files:[{name,size}]}`; saves the job (`job_id`, `job_token`, `checkout_url`) to `kdp/.job.json` **as soon as the response arrives**, before anything else — on an unexpected response shape, print the keys received and stop (never lose a created job); `PUT` each file to its `uploads[].url` (body = bytes, `Content-Length`); `POST /jobs/:id/uploaded` |
-| `upload JOB` | `POST /jobs/:id/upload-urls`, `PUT` each file, then `POST /jobs/:id/uploaded` |
+| `upload JOB` | `POST /jobs/:id/upload-urls` (no body: the files declared at `create`), `PUT` each file, then `POST /jobs/:id/uploaded` — the first upload's preview is one of the 3 |
 | `reupload JOB [--accept-changes]` | like `upload`, for `sources_expired`; checks each stored `sha256` first and, if a file changed or is missing, lists them and exits 2 without sending: the author decides (restore the original, send the current one with `--accept-changes`, or stop) |
 | `fix JOB --file role=PATH ...` | after a preview, unpaid, `previews_left` > 0: `POST /jobs/:id/upload-urls {files:[{name,size}]}` → `{uploads, previews_left}` (the new list replaces the old one; the old files and preview are deleted; `409 preview_limit` / `status_<s>` → no more fixes), `PUT` each file, `POST /jobs/:id/uploaded` → `previewing`; updates the stored files and hashes |
 | `status [JOB]` / `pending` | `GET /jobs/:id` for one job / every job not `downloaded` and not `expired`; updates `.job.json` |
 | `wait JOB [--until preview\|ready] [--interval 15] [--timeout 900]` | polls `GET /jobs/:id` (every 5 s while `previewing`), prints each change; `preview` stops at `awaiting_payment` (with or without a preview); both stop at `ready`, `failed`, `expired`, `awaiting_upload`, or timeout |
 | `preview JOB` | `GET /jobs/:id` → prints `preview` (trim, pages, `spine_in`, errors, warnings, `images`, `until`), `previews_left`, `pay_by`, then every `preview.preflight` line (icon, area, message, fix), errors first, then warnings, then ok. Never scrapes the preview page. `preview` null → prints the status and `reason` |
 | `open JOB preview\|checkout` | opens `preview_url` / `checkout_url` with `webbrowser` and prints it (no browser → just the link) |
-| `download JOB` | `POST /jobs/:id/download-link`, downloads, unpacks into `kdp/` (rejecting absolute or `..` paths; earlier `print/`, `ebook/`, `CHECKLIST.md`, `metadata.json`, `report.json` moved to `kdp/pack-previous/` first), prints the report: every `report.json → preflight` line (icon, area, message, `fix`), errors first |
+| `download JOB` | `POST /jobs/:id/download-link`, downloads, unpacks into `kdp/` (rejecting absolute or `..` paths; earlier `print/`, `ebook/`, `CHECKLIST.md`, `metadata.json`, `report.json` moved to `kdp/pack-previous/` first, unless identical to the new ones), prints the report: every `report.json → preflight` line (icon, area, message, `fix`), errors first |
 | `report [PATH]` | prints the report of an already unpacked pack (default `kdp/report.json`) |
-| `render [--pages 1,3,7]` | optional (needs `pymupdf`): renders a few interior pages to PNG in `kdp/.build/render/` and prints their paths with `kdp/print/cover-preview.png`; without it, print the paths of the PDFs and the PNG to open in a viewer |
+| `render [--pages 1,3,7]` (default: 1, 3 and the first chapter's page) | optional (needs `pymupdf`): renders a few interior pages to PNG in `kdp/.build/render/` and prints their paths with `kdp/print/cover-preview.png`; without it, print the paths of the PDFs and the PNG to open in a viewer |
 | `recover --email ADDRESS` | `POST /recover {email}` (no token) → prints `message`; never stores the address |
 
 `JOB` can be the full id or its first 8 characters.

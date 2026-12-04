@@ -36,6 +36,7 @@ podcast/music/kit/growlybass/
 # KDP Ready Pack (/ghost-writer:export-kdp): job tokens and temporary files — never commit
 kdp/.job.json
 kdp/.build/
+kdp/pack-previous/
 
 # Packaged .plugin builds — never commit (the plugin directory review rejects them)
 dist/
