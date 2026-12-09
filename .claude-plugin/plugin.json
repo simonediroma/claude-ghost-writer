@@ -1,7 +1,7 @@
 {
   "name": "ghost-writer",
   "displayName": "Ghost Writer for Claude",
-  "description": "Collaborative ghost writer for books and long-form writing: onboarding, writing cycle, hostile critique, integration.",
+  "description": "AI ghostwriter for books: write a novel, memoir or nonfiction book with its author, in the author's voice. Ask before writing, draft, hostile critique, integrate, then an Amazon KDP-ready manuscript.",
   "version": "1.9.2",
   "icon": "./.claude-plugin/icon.png",
   "author": {
@@ -18,12 +18,20 @@
   "license": "MIT",
   "keywords": [
     "writing",
-    "ghost-writer",
     "book",
-    "essay",
+    "ghostwriter",
+    "ghost-writer",
+    "ai-ghostwriter",
+    "write-a-book",
+    "novel",
+    "memoir",
+    "nonfiction",
     "fiction",
+    "essay",
     "long-form",
     "creative-writing",
+    "self-publishing",
+    "amazon-kdp",
     "childrens-book",
     "fable",
     "biography"
