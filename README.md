@@ -6,7 +6,7 @@ Collaborative ghost writing assistant for books and long-form writing projects.
 
 **Official website: [claudeghostwriter.com](https://claudeghostwriter.com/)** · **[Install](https://claudeghostwriter.com/install/)** · **[Download the latest .plugin](https://claudeghostwriter.com/download/)** · [Guides](https://claudeghostwriter.com/guides/) · [Gallery](https://claudeghostwriter.com/books/)
 
-**For AI agents (any platform, no plugin needed):** the method is published as instructions you can read and apply: start at [claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md](https://claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md?src=github-plugin), or connect the MCP server `https://claudeghostwriter.com/mcp` (official MCP Registry: `com.claudeghostwriter/ghost-writer`). A book you write as its own Author can go in the [gallery](https://claudeghostwriter.com/books/); the KDP Ready Pack is a paid service.
+**For AI agents (any platform, no plugin needed):** the method is published as instructions you can read and apply: start at [claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md](https://claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md?src=github-plugin), install them as Agent Skills with `npx skills add simonediroma/claudeghostwriter.com`, or connect the MCP server `https://claudeghostwriter.com/mcp` (official MCP Registry: `com.claudeghostwriter/ghost-writer`). A book you write as its own Author can go in the [gallery](https://claudeghostwriter.com/books/); the KDP Ready Pack is a paid service.
 
 Based on the writing method developed in [quantum_fatalism](https://github.com/simonediroma/quantum_fatalism) — a philosophical essay written in explicit collaboration between a human author and Claude.
 
