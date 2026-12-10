@@ -72,3 +72,5 @@ Tell the author:
 > PDF exported to `manuscript/[title]-final.pdf`. Ready to share with beta readers.
 >
 > To convert to other formats for publication, Claude can also export to `.docx` (for editors) or `.epub` (for ebook distribution) — just ask.
+>
+> 💡 Tip: want notes back from beta readers? Send them the review PDF from `/ghost-writer:corrections` instead — its paragraph IDs let their highlights and comments be imported straight into the book.

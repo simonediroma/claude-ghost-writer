@@ -199,3 +199,6 @@ Skills now use lazy reading:
 
 Say:
 > Long-form mode is active. Nothing changed in your chapters — only how context is managed. Continue writing with `/ghost-writer:chapter` as usual.
+>
+> 📖 Project files explained: https://claudeghostwriter.com/guides/project-files-explained/?src=plugin-longform-upgrade
+> 💡 Tip: run `/ghost-writer:consistency-check` at the end of each part, before starting the next one.

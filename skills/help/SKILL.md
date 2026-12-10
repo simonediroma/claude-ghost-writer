@@ -107,6 +107,14 @@ READER PERSONAS (use with demolish-persona or review)
 ─────────────────────────────────────────────────────────
 ```
 
+Below the reference, always show:
+
+```
+📖 Full reference with examples: https://claudeghostwriter.com/guides/skills-reference/?src=plugin-help
+📖 All guides: https://claudeghostwriter.com/guides/?src=plugin-help
+💡 Tip: you only need to remember one command — /ghost-writer:resume.
+```
+
 After the reference, check the project state and suggest the most useful next step:
 
 If onboarding is incomplete:

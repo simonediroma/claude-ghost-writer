@@ -153,6 +153,10 @@ Check consistency trigger — if 3+ chapters complete since last check, suggest 
 Say:
 > Run `/ghost-writer:chapter` for the next chapter, or `/ghost-writer:session-start` to see your progress.
 
+Only when this is the **first** chapter of the book with `status: complete`, add:
+> 📖 Why the demolition works: https://claudeghostwriter.com/guides/constructive-demolition-protocol/?src=plugin-chapter
+> 💡 Tip: if a draft doesn't sound like you, run `/ghost-writer:retune` and say it the way you would — rough notes or a voice transcript are enough.
+
 ---
 
 ## Graph Sync

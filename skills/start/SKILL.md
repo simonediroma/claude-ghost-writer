@@ -103,3 +103,6 @@ Chapters planned: [N]
 
 Say:
 > Run `/ghost-writer:chapter` to write your first chapter.
+>
+> 📖 How to use Claude to write your book: https://claudeghostwriter.com/guides/how-to-use-claude-to-write-your-book/?src=plugin-start
+> 💡 Tip: start with the chapter you most want to write, not chapter 1 — the introduction is written last anyway.

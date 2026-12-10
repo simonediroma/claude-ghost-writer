@@ -66,3 +66,6 @@ Tell the author:
 > EPUB exported to `manuscript/[title]-final.epub`. Ready to upload to Kindle Direct Publishing, Apple Books, or any e-reader.
 >
 > To test it: open the file in Calibre, Apple Books, or the Kindle Previewer.
+>
+> 📖 Publish on Amazon KDP, step by step: https://claudeghostwriter.com/guides/publish-on-amazon-kdp/?src=plugin-export-epub
+> 💡 Tip: always check the EPUB in the Kindle Previewer before uploading — it shows exactly what KDP will show.

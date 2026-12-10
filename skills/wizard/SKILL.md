@@ -200,6 +200,9 @@ Then say:
 > You're ready to write. The best way to start is to pick the chapter you most want to write — not necessarily the first one — and begin there.
 >
 > Type `/ghost-writer:chapter` and tell me which chapter you want to tackle first.
+>
+> 📖 How to use Claude to write your book: https://claudeghostwriter.com/guides/how-to-use-claude-to-write-your-book/?src=plugin-wizard
+> 💡 Tip: whenever you reopen the project and don't remember where you were, `/ghost-writer:resume` gives you one clear next step.
 
 ---
 

@@ -165,3 +165,11 @@ Then say:
 > The book is done.
 >
 > Ready for Amazon? `/ghost-writer:export-kdp` builds a KDP Ready Pack (paid service, price shown before anything is sent, free preview first).
+>
+> 📖 Where the book goes next:
+> - Publish on Amazon KDP (free guide): https://claudeghostwriter.com/guides/publish-on-amazon-kdp/?src=plugin-finish
+> - Build your book website: https://claudeghostwriter.com/guides/build-your-book-website/?src=plugin-finish
+> - Turn it into a podcast: https://claudeghostwriter.com/guides/build-your-podcast/?src=plugin-finish
+> - Add it to the gallery: https://claudeghostwriter.com/guides/add-your-book-to-the-gallery/?src=plugin-finish
+>
+> 💡 Tip: print the review PDF from `/ghost-writer:corrections` and mark it up on paper — the paragraph IDs in the margin bring every note back to the right line.

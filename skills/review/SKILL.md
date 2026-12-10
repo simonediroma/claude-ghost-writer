@@ -204,6 +204,9 @@ Issues found: [N] | Resolved: [N] | Deferred: [N] | Accepted: [N]
 
 Then say:
 > This chapter has been through the full review cycle. Run `/ghost-writer:chapter` for the next chapter, or `/ghost-writer:consistency-check` if you have 3+ chapters complete.
+>
+> 📖 The Constructive Demolition Protocol: https://claudeghostwriter.com/guides/constructive-demolition-protocol/?src=plugin-review
+> 💡 Tip: add your own reader to `personas/` — your real editor, a niche audience — and run it with `/ghost-writer:demolish-persona`.
 
 ---
 

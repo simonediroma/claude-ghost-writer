@@ -129,6 +129,10 @@ The site is a derived file: it never asks for confirmation once `site.yaml` is a
 
 Tell the author when `docs/` changed and needs a commit + push to go live.
 
+The first time the site is built, add:
+> 📖 Build your book website: https://claudeghostwriter.com/guides/build-your-book-website/?src=plugin-site
+> 💡 Tip: list the book in the gallery with `/ghost-writer:gallery` — the entry links back to your site.
+
 ---
 
 ## Requirements

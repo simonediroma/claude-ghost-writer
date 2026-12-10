@@ -126,6 +126,9 @@ STATUS: [READY / READY WITH WARNINGS / NOT READY]
 [If READY]:
 Everything looks good. Run `/ghost-writer:session-start` to begin.
 
+📖 How to start your book: https://claudeghostwriter.com/guides/how-to-start-your-book/?src=plugin-check
+💡 Tip: no idea yet how to set it up? `/ghost-writer:wizard` builds the whole project from a few sentences.
+
 [If READY WITH WARNINGS]:
 The plugin works but some configuration is incomplete. Fix the warnings above when convenient — they won't block you from writing.
 Next step: [most important action based on warnings]

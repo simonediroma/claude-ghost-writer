@@ -189,3 +189,11 @@ Then say:
 > When you're ready to share with beta readers, run `/ghost-writer:export-pdf` to generate a clean, readable PDF.
 >
 > Ready for Amazon? `/ghost-writer:export-kdp` builds a KDP Ready Pack (paid service, price shown before anything is sent, free preview first).
+>
+> 📖 Where the book goes next:
+> - Publish on Amazon KDP (free guide): https://claudeghostwriter.com/guides/publish-on-amazon-kdp/?src=plugin-manuscript-final
+> - Build your book website: https://claudeghostwriter.com/guides/build-your-book-website/?src=plugin-manuscript-final
+> - Turn it into a podcast: https://claudeghostwriter.com/guides/build-your-podcast/?src=plugin-manuscript-final
+> - Add it to the gallery: https://claudeghostwriter.com/guides/add-your-book-to-the-gallery/?src=plugin-manuscript-final
+>
+> 💡 Tip: print the review PDF from `/ghost-writer:corrections` and mark it up on paper — the paragraph IDs in the margin bring every note back to the right line.

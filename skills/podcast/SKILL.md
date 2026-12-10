@@ -242,5 +242,8 @@ With ElevenLabs: `"engine": "elevenlabs"`, `"voice"` = a voice_id, and also `"mo
 
 > Podcast ready: [N] episodes, [total] minutes, in `podcast/episodes/`.
 > Next: listen to episode 1, then `/ghost-writer:podcast feed` when you're ready to publish.
+>
+> 📖 Build your podcast: https://claudeghostwriter.com/guides/build-your-podcast/?src=plugin-podcast
+> 💡 Tip: if a word is mispronounced, just tell me — the fix goes into the pronunciation list and every later episode reads it right.
 
 If `site.yaml` exists, run `python3 build_site.py` (generate the script first if it doesn't exist — see `/ghost-writer:site`): the new episodes go on the website (commit and push `docs/` to publish). Otherwise offer once: *"Want a website for the book with the episodes, the graph and a download? `/ghost-writer:site`"*
