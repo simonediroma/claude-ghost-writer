@@ -1,21 +1,24 @@
 name: Release
 
-# Push a tag like v1.9.2 (or run it by hand on an existing tag) → builds the .plugin, publishes a GitHub Release
-# with the CHANGELOG notes and two assets:
+# Releases a version → builds the .plugin, publishes a GitHub Release (and its tag) with the CHANGELOG notes and two assets:
 #   ghost-writer-<version>.plugin  (versioned)
 #   ghost-writer.plugin            (stable name → releases/latest/download/ghost-writer.plugin)
+# Triggers:
+#   - merge to main that changes the version in .claude-plugin/plugin.json → tag v<version> is created on that commit
+#     (nothing happens if that tag already exists);
+#   - push of a tag like v1.10.0;
+#   - by hand on an existing tag.
 
 on:
   push:
+    branches: [main]
+    paths: [".claude-plugin/plugin.json", ".github/workflows/release.yml"]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
         description: "Existing tag to (re)build, e.g. v1.9.1"
         required: true
-
-env:
-  TAG: ${{ inputs.tag || github.ref_name }}
 
 permissions:
   contents: write
@@ -26,10 +29,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ inputs.tag || github.sha }}
+
+      - name: Which tag
+        id: t
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then TAG="${{ inputs.tag }}"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then TAG="${{ github.ref_name }}"
+          else
+            TAG="v$(jq -r .version .claude-plugin/plugin.json)"
+            if gh api "repos/${{ github.repository }}/git/refs/tags/$TAG" >/dev/null 2>&1; then
+              echo "$TAG already exists: nothing to release."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
 
       - name: Check version
         id: v
+        if: steps.t.outputs.skip != 'true'
         run: |
           VERSION="${TAG#v}"
           PLUGIN=$(jq -r .version .claude-plugin/plugin.json)
@@ -41,6 +61,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Release notes from CHANGELOG
+        if: steps.t.outputs.skip != 'true'
         run: |
           awk -v h="## [${{ steps.v.outputs.version }}]" '
             index($0, h) == 1 { f = 1; next }
@@ -52,6 +73,7 @@ jobs:
           fi
 
       - name: Build .plugin
+        if: steps.t.outputs.skip != 'true'
         run: |
           mkdir -p dist
           git archive --format=zip -o "dist/ghost-writer-${{ steps.v.outputs.version }}.plugin" HEAD
@@ -59,6 +81,7 @@ jobs:
           unzip -l dist/ghost-writer.plugin | tail -1
 
       - name: Publish release
+        if: steps.t.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -66,6 +89,7 @@ jobs:
             gh release upload "$TAG" dist/*.plugin --clobber
           else
             gh release create "$TAG" dist/*.plugin \
+              --target "$(git rev-parse HEAD)" \
               --title "Ghost Writer ${{ steps.v.outputs.version }}" \
               --notes-file notes.md \
               --latest
