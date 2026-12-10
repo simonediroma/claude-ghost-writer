@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] — not to be released before an end-to-end test against the live KDP service
+## [1.10.0] — 2026-12-10
 
 ### Added
 
@@ -8,6 +8,10 @@
 - `resume` and `session-start` report pending KDP jobs (preview ready, payment pending, pack ready, re-upload needed); `finish`, `manuscript-final` and `help` mention the paid pack in one line.
 - `.gitignore`: `kdp/.job.json`, `kdp/.build/`, `kdp/pack-previous/`.
 - `PRIVACY.md`, `TERMS.md`: what the optional paid KDP service receives (files, Stripe email), how long it keeps it, and that publishing on KDP stays the author's responsibility.
+
+### Changed
+
+- Plugin and marketplace descriptions and keywords reworded for search; `glama.json` added; README shows the Agent Skills install line.
 
 ## [1.9.2] — 2026-12-03
 
