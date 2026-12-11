@@ -2,7 +2,7 @@
 
 Collaborative ghost writing assistant for books and long-form writing projects.
 
-[![Latest release](https://img.shields.io/github/v/release/simonediroma/claude-ghost-writer?label=release)](https://github.com/simonediroma/claude-ghost-writer/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Website](https://img.shields.io/badge/website-claudeghostwriter.com-c2552d)](https://claudeghostwriter.com/)
+[![Latest release](https://img.shields.io/github/v/release/simonediroma/claude-ghost-writer?label=release)](https://github.com/simonediroma/claude-ghost-writer/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Website](https://img.shields.io/badge/website-claudeghostwriter.com-c2552d)](https://claudeghostwriter.com/) [![Ghost Writer MCP connector](https://glama.ai/mcp/connectors/com.claudeghostwriter/ghost-writer/badges/score.svg)](https://glama.ai/mcp/connectors/com.claudeghostwriter/ghost-writer)
 
 **Official website: [claudeghostwriter.com](https://claudeghostwriter.com/)** · **[Install](https://claudeghostwriter.com/install/)** · **[Download the latest .plugin](https://claudeghostwriter.com/download/)** · [Guides](https://claudeghostwriter.com/guides/) · [Gallery](https://claudeghostwriter.com/books/)
 
