@@ -76,7 +76,7 @@ jobs:
         if: steps.t.outputs.skip != 'true'
         run: |
           mkdir -p dist
-          git archive --format=zip -o "dist/ghost-writer-${{ steps.v.outputs.version }}.plugin" HEAD
+          git archive --format=zip -o "dist/ghost-writer-${{ steps.v.outputs.version }}.plugin" HEAD -- . ':(exclude).github'
           cp "dist/ghost-writer-${{ steps.v.outputs.version }}.plugin" dist/ghost-writer.plugin
           unzip -l dist/ghost-writer.plugin | tail -1
 
