@@ -1,6 +1,6 @@
 # Privacy Policy — Ghost Writer
 
-_Last updated: December 3, 2026_
+_Last updated: December 15, 2026_
 
 Ghost Writer is an open-source plugin for Claude Code. This policy explains what data the plugin handles.
 
@@ -24,6 +24,12 @@ The plugin runs inside Claude Code. The text you write and the files the plugin 
 ## Optional paid service: KDP Ready Pack
 
 `/ghost-writer:export-kdp` is the only feature that sends your files to a server run by the Ghost Writer author, and only after you see the price and say yes. It sends the files listed on screen (manuscript or interior PDF, EPUB, front cover art) and the options and listing texts you approved, to build a free preview and, if you pay, your KDP Ready Pack. Your files and the preview are deleted 7 days after the upload. If you don't buy, the job record (options and listing texts, no files) is deleted after 30 days. A paid pack is kept for 12 months so you can download it again. Payment is handled by Stripe (merchant of record), which receives your payment details under its own privacy policy and gives the service the email address you paid with: it is used only to send you the pack's download link, to remind you before the pack is deleted, and to send your links again when you ask (`/ghost-writer:export-kdp recover`). The job token that gives access to your pack is stored only in `kdp/.job.json` in your project, which is excluded from git.
+
+## Other requests to the Ghost Writer servers
+
+- **KDP job status**: if a KDP job exists in `kdp/.job.json`, `/ghost-writer:resume`, `/ghost-writer:session-start` and `/ghost-writer:export-kdp status` send its job id and job token to `api.claudeghostwriter.com` to read the job's status. No book content is sent. Without a KDP job, nothing is sent.
+- **Website badge**: `/ghost-writer:site` downloads the "Written with Ghost Writer" badge image once from `claudeghostwriter.com` (only if the badge is on: `site.yaml → badge`). The request carries nothing about the book.
+- Like any web request, these and the KDP Ready Pack requests carry your IP address and a User-Agent header (`ghost-writer-export-kdp` for the KDP service).
 
 ## Third-party services
 

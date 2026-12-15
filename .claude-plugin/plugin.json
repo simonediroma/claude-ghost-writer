@@ -2,7 +2,7 @@
   "name": "ghost-writer",
   "displayName": "Ghost Writer for Claude",
   "description": "AI ghostwriter for books: write a novel, memoir or nonfiction book with its author, in the author's voice. Ask before writing, draft, hostile critique, integrate, then an Amazon KDP-ready manuscript.",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Simone Razzano",
@@ -11,10 +11,7 @@
   },
   "homepage": "https://www.claudeghostwriter.com",
   "repository": "https://github.com/simonediroma/claude-ghost-writer",
-  "documentationUrl": "https://github.com/simonediroma/claude-ghost-writer#readme",
-  "supportUrl": "https://github.com/simonediroma/claude-ghost-writer/issues",
   "privacyPolicyUrl": "https://github.com/simonediroma/claude-ghost-writer/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/simonediroma/claude-ghost-writer/blob/main/TERMS.md",
   "license": "MIT",
   "keywords": [
     "writing",

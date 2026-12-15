@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.10.1] — 2026-12-15
+
+### Changed
+
+- README: new section **Data sent, network use and promotion** — what is sent, to whom and when (KDP service, KDP status checks, badge download, gallery, podcast), and where results promote the paid KDP Ready Pack or carry the "Written with Ghost Writer" badge.
+- README: removed the `npx` install command and the MCP server address from the "For AI agents" line, and the MCP connector badge.
+- `PRIVACY.md`: KDP status checks and the badge download.
+- `plugin.json`: removed `documentationUrl`, `supportUrl`, `termsOfServiceUrl` (not plugin manifest fields).
+
 ## [1.10.0] — 2026-12-10
 
 ### Added
