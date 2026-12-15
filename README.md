@@ -2,11 +2,11 @@
 
 Collaborative ghost writing assistant for books and long-form writing projects.
 
-[![Latest release](https://img.shields.io/github/v/release/simonediroma/claude-ghost-writer?label=release)](https://github.com/simonediroma/claude-ghost-writer/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Website](https://img.shields.io/badge/website-claudeghostwriter.com-c2552d)](https://claudeghostwriter.com/) [![Ghost Writer MCP connector](https://glama.ai/mcp/connectors/com.claudeghostwriter/ghost-writer/badges/score.svg)](https://glama.ai/mcp/connectors/com.claudeghostwriter/ghost-writer)
+[![Latest release](https://img.shields.io/github/v/release/simonediroma/claude-ghost-writer?label=release)](https://github.com/simonediroma/claude-ghost-writer/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Website](https://img.shields.io/badge/website-claudeghostwriter.com-c2552d)](https://claudeghostwriter.com/)
 
 **Official website: [claudeghostwriter.com](https://claudeghostwriter.com/)** · **[Install](https://claudeghostwriter.com/install/)** · **[Download the latest .plugin](https://claudeghostwriter.com/download/)** · [Guides](https://claudeghostwriter.com/guides/) · [Gallery](https://claudeghostwriter.com/books/)
 
-**For AI agents (any platform, no plugin needed):** the method is published as instructions you can read and apply: start at [claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md](https://claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md?src=github-plugin), install them as Agent Skills with `npx skills add simonediroma/claudeghostwriter.com`, or connect the MCP server `https://claudeghostwriter.com/mcp` (official MCP Registry: `com.claudeghostwriter/ghost-writer`). A book you write as its own Author can go in the [gallery](https://claudeghostwriter.com/books/); the KDP Ready Pack is a paid service.
+**For AI agents (any platform, no plugin needed):** the method is also published as plain instructions on the website: start at [claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md](https://claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md). A book you write as its own Author can go in the [gallery](https://claudeghostwriter.com/books/); the KDP Ready Pack is a paid service.
 
 Based on the writing method developed in [quantum_fatalism](https://github.com/simonediroma/quantum_fatalism) — a philosophical essay written in explicit collaboration between a human author and Claude.
 
@@ -343,6 +343,29 @@ python3 build_site.py            # build docs/
 ```
 
 Publish: repository **Settings → Pages → Deploy from a branch → `main` / `docs`**. With a podcast, set `podcast.base_url` to `https://<user>.github.io/<repository>/episodes` and run `python3 export_podcast.py feed` before the build. Requires `pip install pyyaml` (Pillow optional, for the 720 px cover).
+
+---
+
+## Data sent, network use and promotion
+
+**What leaves your computer, to whom, and when.** The plugin has no analytics or telemetry. Network requests happen only in these cases:
+
+| When | Sent to | What is sent |
+|---|---|---|
+| `/ghost-writer:export-kdp`, after you see the price and say yes | `api.claudeghostwriter.com`, run by the plugin's author | the files listed on screen (manuscript or interior PDF, EPUB, front cover art), the options and listing texts you approved, your AI-disclosure answers. Like any HTTPS request it also carries your IP address and the `User-Agent: ghost-writer-export-kdp` header |
+| `/ghost-writer:resume`, `/ghost-writer:session-start`, `/ghost-writer:export-kdp status` — **only if** a KDP job exists in `kdp/.job.json` | `api.claudeghostwriter.com` | the job id and job token, to read the job's status. No book content |
+| `/ghost-writer:export-kdp recover` | `api.claudeghostwriter.com` | the email address you type |
+| Paying for a KDP Ready Pack | Stripe (merchant of record) | your payment details; Stripe gives the service your email, used only to send and recover the pack |
+| `/ghost-writer:site`, first build with the badge on | `claudeghostwriter.com` | one download of the badge image (your IP address and the client's User-Agent, as in any web request) |
+| `/ghost-writer:gallery` | GitHub (`simonediroma/claudeghostwriter.com`) | the book entry you approved, as a public pull request or issue |
+| `/ghost-writer:podcast` | GitHub (sample libraries, optional music styles); ElevenLabs only if you choose it | nothing about you for the downloads; the episode scripts for ElevenLabs |
+
+Retention and details: [PRIVACY.md](PRIVACY.md).
+
+**The plugin's own promotion in results.** Some outputs promote the author's own paid service or website:
+- `/ghost-writer:finish` and `/ghost-writer:manuscript-final` end with one line suggesting the paid KDP Ready Pack (`/ghost-writer:export-kdp`); `/ghost-writer:help` lists it as a paid service; `resume` and `session-start` mention a KDP job only if you started one.
+- `/ghost-writer:site` puts a "Written with Ghost Writer" badge linking to claudeghostwriter.com in the footer of the book's website (on by default, said once; `site.yaml → badge: false` removes it).
+- `/ghost-writer:gallery` offers the same badge for your book's README, and adds it only if you say yes.
 
 ---
 
