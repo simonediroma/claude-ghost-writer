@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2] — 2026-12-17
+
+### Changed
+
+- `/ghost-writer:podcast`: **no voice cloning and no real person's voice.** ElevenLabs uses only stock voices (`category` `premade` or `generated`; cloned voices are skipped when listing), never a voice built from a recording or modelled on a named or real person, the author included. Character voices only for fictional characters (biography preset removed from the suggestion).
+- README: no `pip install` / `git clone` commands; it names the packages and points to each tool's own install instructions.
+
 ## [1.10.1] — 2026-12-15
 
 ### Changed
