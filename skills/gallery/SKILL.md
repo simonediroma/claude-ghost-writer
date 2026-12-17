@@ -1,5 +1,5 @@
 ---
-description: Submit the book to the gallery on claudeghostwriter.com. Drafts the book entry with the author (title, genres, short description, links, cover), validates it against the site's rules, then opens a pull request on the website repository with the GitHub CLI — or, without it, a pre-filled "Add my book" issue. Nothing is sent without the author's explicit OK.
+description: Submit the book to the gallery on claudeghostwriter.com. Drafts the book entry with the author (title, genres, short description, links, cover), validates it against the site's rules, then opens a pull request on the website repository with the GitHub CLI — or, without it, a pre-filled "Add my book" issue. Nothing is sent without the author's explicit OK. Promotion notice — it also offers to add the plugin's "Written with Ghost Writer" badge (links to claudeghostwriter.com) to the book's README, only after the author says yes.
 ---
 
 # Skill: Gallery

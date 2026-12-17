@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.10.3] — 2026-12-17
+
+### Changed
+
+- Listing (`plugin.json`, `marketplace.json` description) and the `site` and `gallery` skill descriptions now state the plugin's own promotion: the "Written with Ghost Writer" badge in the published book website's footer and, on request, in the book's README, and the one-line KDP Ready Pack suggestion.
+
 ## [1.10.2] — 2026-12-17
 
 ### Changed
