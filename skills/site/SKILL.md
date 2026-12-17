@@ -1,5 +1,5 @@
 ---
-description: Build the book's website — one pre-generated page ready for GitHub Pages, mobile first. Opening with cover and tagline, the book with a download button, featured characters or key ideas, the podcast episodes with RSS feed, and the explorable book graph (search, chapters, open points). Each optional section appears only when its source exists. Texts come from a short dialogue with the author and live in site.yaml.
+description: Build the book's website (its footer carries the plugin's own promotion: a "Written with Ghost Writer" badge linking to claudeghostwriter.com, on by default, set badge to false in site.yaml to remove it) — one pre-generated page ready for GitHub Pages, mobile first. Opening with cover and tagline, the book with a download button, featured characters or key ideas, the podcast episodes with RSS feed, and the explorable book graph (search, chapters, open points). Each optional section appears only when its source exists. Texts come from a short dialogue with the author and live in site.yaml.
 ---
 
 # Skill: Site

@@ -358,7 +358,7 @@ Publish: repository **Settings → Pages → Deploy from a branch → `main` / `
 
 Retention and details: [PRIVACY.md](PRIVACY.md).
 
-**The plugin's own promotion in results.** Some outputs promote the author's own paid service or website:
+**The plugin's own promotion in results and in what you publish.** Some outputs promote the plugin author's own paid service or website, including content you publish (your book's website and README):
 - `/ghost-writer:finish` and `/ghost-writer:manuscript-final` end with one line suggesting the paid KDP Ready Pack (`/ghost-writer:export-kdp`); `/ghost-writer:help` lists it as a paid service; `resume` and `session-start` mention a KDP job only if you started one.
 - `/ghost-writer:site` puts a "Written with Ghost Writer" badge linking to claudeghostwriter.com in the footer of the book's website (on by default, said once; `site.yaml → badge: false` removes it).
 - `/ghost-writer:gallery` offers the same badge for your book's README, and adds it only if you say yes.

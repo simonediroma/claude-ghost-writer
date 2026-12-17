@@ -1,8 +1,8 @@
 {
   "name": "ghost-writer",
   "displayName": "Ghost Writer for Claude",
-  "description": "AI ghostwriter for books: write a novel, memoir or nonfiction book with its author, in the author's voice. Ask before writing, draft, hostile critique, integrate, then an Amazon KDP-ready manuscript.",
-  "version": "1.10.2",
+  "description": "AI ghostwriter for books: write a novel, memoir or nonfiction book with its author, in the author's voice. Ask before writing, draft, hostile critique, integrate, then an Amazon KDP-ready manuscript. Own promotion: /ghost-writer:site puts a \"Written with Ghost Writer\" badge linking to claudeghostwriter.com in the footer of the book's published website (on by default, badge: false removes it); /ghost-writer:gallery offers the same badge for the book's README (only on yes); finish and manuscript-final suggest the paid KDP Ready Pack in one line.",
+  "version": "1.10.3",
   "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Simone Razzano",
