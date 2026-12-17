@@ -44,11 +44,7 @@ Versioning, backup, Claude Desktop/Code setup and free hosting for the book site
 
 ### Local testing
 
-```bash
-git clone https://github.com/simonediroma/claude-ghost-writer.git
-claude --plugin-dir ./claude-ghost-writer
-/ghost-writer:check
-```
+Clone this repository, then start Claude Code with `--plugin-dir` pointing at the clone and run `/ghost-writer:check`.
 
 ---
 
@@ -126,7 +122,7 @@ The atomic commands (below) remain available for authors who want to control the
 | `/ghost-writer:graph check` | Which chapters are waiting, suspended or aligned |
 | `/ghost-writer:graph find [name]` | Show the card for a name |
 
-See [Book Graph](#book-graph) below. Requires `pip install pyyaml`.
+See [Book Graph](#book-graph) below. Requires the Python package `pyyaml`.
 
 ### Re-reading away from the computer
 
@@ -134,7 +130,7 @@ See [Book Graph](#book-graph) below. Requires `pip install pyyaml`.
 2. Read it on a tablet, phone or on paper and annotate the easiest way: highlights + comments in any PDF app, notes/dictation with the paragraph ID (`3.12 recieve → receive`), or photos of the marked-up printed pages.
 3. `/ghost-writer:corrections import annotated.pdf` (or paste the notes / send the photos). Everything lands in `corrections.md`; typos are applied in one go, the rest one at a time. Notes like "always…" / "never…" become rules in `style-rules.md`.
 
-Requires `pip install reportlab pymupdf`.
+Requires the Python packages `reportlab` and `pymupdf`.
 | `/ghost-writer:character-interview [name]` | Optional — before writing scenes with key characters |
 | `/ghost-writer:character-check [name] [file]` | Optional — after writing scenes with profiled characters |
 
@@ -154,7 +150,7 @@ Requires `pip install reportlab pymupdf`.
 | `/ghost-writer:podcast jingle` | Composes an original intro jingle offline (warm, upbeat, mysterious, playful, grime) or a seamless `grime-loop` beat made from real CC0 recordings |
 | `/ghost-writer:podcast voice` | Pick or retune the narrator voice (speed, pauses) and optional character voices |
 
-Free and open source by default: [Piper](https://github.com/OHF-Voice/piper1-gpl) (offline TTS) + ffmpeg. Requires `pip install piper-tts numpy` and `ffmpeg`. Optional: [ElevenLabs](https://elevenlabs.io) (paid API, `podcast.engine: "elevenlabs"`) for premium or cloned voices, with a local cache and `/ghost-writer:podcast cost` to see the characters before each build. Chapters are never modified — scripts live in `podcast/scripts/`.
+Free and open source by default: [Piper](https://github.com/OHF-Voice/piper1-gpl) (offline TTS) + ffmpeg. Requires the Python packages `piper-tts` and `numpy`, and `ffmpeg` (see each tool's own install instructions). Optional: [ElevenLabs](https://elevenlabs.io) (paid API, `podcast.engine: "elevenlabs"`) for premium stock voices — never cloned voices or voices of real people — with a local cache and `/ghost-writer:podcast cost` to see the characters before each build. Chapters are never modified — scripts live in `podcast/scripts/`.
 
 ### Utility
 
@@ -342,7 +338,7 @@ python3 build_site.py --check    # validate, write nothing
 python3 build_site.py            # build docs/
 ```
 
-Publish: repository **Settings → Pages → Deploy from a branch → `main` / `docs`**. With a podcast, set `podcast.base_url` to `https://<user>.github.io/<repository>/episodes` and run `python3 export_podcast.py feed` before the build. Requires `pip install pyyaml` (Pillow optional, for the 720 px cover).
+Publish: repository **Settings → Pages → Deploy from a branch → `main` / `docs`**. With a podcast, set `podcast.base_url` to `https://<user>.github.io/<repository>/episodes` and run `python3 export_podcast.py feed` before the build. Requires the Python package `pyyaml` (Pillow optional, for the 720 px cover).
 
 ---
 

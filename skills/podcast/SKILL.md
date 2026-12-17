@@ -1,5 +1,5 @@
 ---
-description: Turn the book into a narrated podcast — one episode per chapter. Picks and tunes the narrator voice with audio samples, adapts each chapter into a script written for the ear (author approves every script), then renders MP3 episodes and an RSS feed. Free by default — Piper TTS (offline) + ffmpeg, no API keys — or ElevenLabs (paid API) for premium and cloned voices.
+description: Turn the book into a narrated podcast — one episode per chapter. Picks and tunes the narrator voice with audio samples, adapts each chapter into a script written for the ear (author approves every script), then renders MP3 episodes and an RSS feed. Free by default — Piper TTS (offline) + ffmpeg, no API keys — or ElevenLabs (paid API) for premium stock voices (never cloned or real-person voices).
 ---
 
 # Skill: Podcast
@@ -40,7 +40,9 @@ Run this on the first use, if `book.config.json → podcast.voice` is empty, or 
 ### 1a. Engine
 Ask once which engine the author wants, and save it to `podcast.engine`:
 - **Piper** (default): free, offline, good quality. No account.
-- **ElevenLabs**: paid, more expressive voices, and the author can clone their own voice in their ElevenLabs account. Billed in characters: run `cost` before every build. Publishing commercially and voice cloning require a paid plan.
+- **ElevenLabs**: paid, more expressive voices from the ElevenLabs library. Billed in characters: run `cost` before every build. Publishing commercially requires a paid plan.
+
+**Never a real person's voice.** The plugin never clones a voice, never builds a voice from a recording, and never picks or tunes a voice to sound like a named or real person (the author included). Only stock voices: Piper models, and ElevenLabs voices whose `category` is `premade` or `generated`. If the author asks for a cloned voice or a voice like a real person's, say the plugin doesn't do it.
 
 ### 1b. Narrator
 With ElevenLabs, skip to **ElevenLabs engine → Voice** below, then continue with step 3 (tuning).
@@ -60,8 +62,8 @@ With ElevenLabs, skip to **ElevenLabs engine → Voice** below, then continue wi
    - **Pauses** (`sentence_pause`, `paragraph_pause`, in seconds): longer pauses give a calmer, more literary feel.
 4. Save the choices to `book.config.json → podcast`.
 
-### 1c. Character voices (optional; suggest only for the fiction, fable, children's-book and biography presets)
-If the book has dialogue and profiled characters in `characters/`, ask whether the main characters should have their own voice. For each one, render a sample with a line of that character's dialogue, then save it:
+### 1c. Character voices (optional; suggest only for the fiction, fable and children's-book presets)
+Only for fictional characters: never give a voice to a real person (biography and memoir subjects, historical figures, people the author knows). If the book has dialogue and profiled characters in `characters/`, ask whether the main characters should have their own voice. For each one, render a sample with a line of that character's dialogue, then save it:
 ```json
 "voices": { "MARIO": { "voice": "it_IT-riccardo-x_low", "speed": 1.05 } }
 ```
@@ -191,7 +193,7 @@ Enabled by `podcast.engine: "elevenlabs"`. Everything else (plan, scripts and ap
 
 **API key.** The script reads `ELEVENLABS_API_KEY` from the environment and sends it as the `xi-api-key` header. If it is not set, the request goes out without the header: in a Claude Code cloud session a network secret for `api.elevenlabs.io` adds it. Never write the key in `book.config.json`, in the script or in any committed file. If neither is available, tell the author how to set the variable and stop.
 
-**Voice.** `python3 export_podcast.py voices` lists the account's voices (`GET /v1/voices`: voice_id, name, labels). Recommend two or three that fit the book, or the author's cloned voice if there is one, render a `sample` of each from a real passage (this costs a few hundred characters), and save the chosen voice_id to `podcast.voice`. Tune `speed` (ElevenLabs accepts 0.7–1.2, clamp to that range), `stability` (lower = more expressive, higher = more even; default 0.5), `similarity_boost` (0.75) and `style` (0.0).
+**Voice.** `python3 export_podcast.py voices` lists the account's stock voices (`GET /v1/voices`: voice_id, name, labels, category; it skips every voice whose `category` is not `premade` or `generated`, so cloned voices are never listed or used). Recommend two or three that fit the book, render a `sample` of each from a real passage (this costs a few hundred characters), and save the chosen voice_id to `podcast.voice`. Tune `speed` (ElevenLabs accepts 0.7–1.2, clamp to that range), `stability` (lower = more expressive, higher = more even; default 0.5), `similarity_boost` (0.75) and `style` (0.0).
 
 **Model.** `podcast.model`, default `eleven_multilingual_v2`. Other models can be listed with `GET /v1/models`; let the author choose if they ask.
 
@@ -203,7 +205,7 @@ Enabled by `podcast.engine: "elevenlabs"`. Everything else (plan, scripts and ap
 
 **Pronunciation.** ElevenLabs reads English terms, names and most abbreviations correctly: keep the book's spelling and only spell out numbers and symbols. Phonetic respellings in `## Pronunciation` are for Piper only; if a word is misread, fix it in the script as usual.
 
-**Disclosure.** Remind the author to state in the show description that the narration uses a synthetic voice, including a clone of their own.
+**Disclosure.** Remind the author to state in the show description that the narration uses a synthetic voice.
 
 ---
 
