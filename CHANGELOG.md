@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.11.0] — 2027-01-01
+
+### Changed
+
+- **The KDP Ready Pack is free.** `/ghost-writer:export-kdp` works as before (book check, options, listing, AI disclosure, upload after your OK, preview, fixes, pack) without price and payment: after the preview you ask for the pack. New `claim` command in `kdp_client.py`, which is regenerated if it was written by an older version.
+- Email optional: only to get a download link that works anywhere for 12 months and to recover the pack.
+- `resume`, `finish`, `manuscript-final`, `help`, README, `PRIVACY.md` and `TERMS.md` updated.
+
 ## [1.10.3] — 2026-12-17
 
 ### Changed

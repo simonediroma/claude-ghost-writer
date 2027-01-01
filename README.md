@@ -6,7 +6,7 @@ Collaborative ghost writing assistant for books and long-form writing projects.
 
 **Official website: [claudeghostwriter.com](https://claudeghostwriter.com/)** · **[Install](https://claudeghostwriter.com/install/)** · **[Download the latest .plugin](https://claudeghostwriter.com/download/)** · [Guides](https://claudeghostwriter.com/guides/) · [Gallery](https://claudeghostwriter.com/books/)
 
-**For AI agents (any platform, no plugin needed):** the method is also published as plain instructions on the website: start at [claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md](https://claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md). A book you write as its own Author can go in the [gallery](https://claudeghostwriter.com/books/); the KDP Ready Pack is a paid service.
+**For AI agents (any platform, no plugin needed):** the method is also published as plain instructions on the website: start at [claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md](https://claudeghostwriter.com/.well-known/agent-skills/welcome/SKILL.md). A book you write as its own Author can go in the [gallery](https://claudeghostwriter.com/books/); the KDP Ready Pack is free.
 
 Based on the writing method developed in [quantum_fatalism](https://github.com/simonediroma/quantum_fatalism) — a philosophical essay written in explicit collaboration between a human author and Claude.
 
@@ -166,13 +166,13 @@ Free and open source by default: [Piper](https://github.com/OHF-Voice/piper1-gpl
 
 See [Book Website](#book-website) below.
 
-### Amazon KDP — paid service, optional
+### Amazon KDP — optional
 
 | Command | What it does |
 |---|---|
-| `/ghost-writer:export-kdp` | **Paid service** (the skill is free, the pack is paid — the price is shown before anything is sent). Builds a KDP Ready Pack from the book or from your own PDF / EPUB / front cover art: print-ready paperback interior, full wrap cover, optimised Kindle EPUB (built from the manuscript if you have none), eBook cover, listing metadata, a preflight report with a fix for every problem, and an upload checklist. A free watermarked preview comes first (3 per job: fix your files and preview again up to twice); you pay only for the pack, now or later. The pack also arrives by email with a link valid for 12 months; `/ghost-writer:export-kdp recover` sends your links again. It never uploads to KDP, never generates cover art and never answers the AI disclosure for you |
+| `/ghost-writer:export-kdp` | Builds a **free** KDP Ready Pack from the book or from your own PDF / EPUB / front cover art: print-ready paperback interior, full wrap cover, optimised Kindle EPUB (built from the manuscript if you have none), eBook cover, listing metadata, a preflight report with a fix for every problem, and an upload checklist. It is built on the Ghost Writer servers, after your OK. A watermarked preview comes first (3 per job: fix your files and preview again up to twice), then the full pack. Leave an email, if you like, to get a link valid for 12 months; `/ghost-writer:export-kdp recover` sends your links again. It never uploads to KDP, never generates cover art and never answers the AI disclosure for you |
 
-Without the paid pack, `/ghost-writer:export-epub`, `/ghost-writer:export-pdf` and the free guide [Publish on Amazon KDP](https://www.claudeghostwriter.com/guides/publish-on-amazon-kdp/) cover the manual path.
+Prefer not to send your files? `/ghost-writer:export-epub`, `/ghost-writer:export-pdf` and the guide [Publish on Amazon KDP](https://www.claudeghostwriter.com/guides/publish-on-amazon-kdp/) cover the manual path.
 
 ### Gallery — optional
 
@@ -348,18 +348,17 @@ Publish: repository **Settings → Pages → Deploy from a branch → `main` / `
 
 | When | Sent to | What is sent |
 |---|---|---|
-| `/ghost-writer:export-kdp`, after you see the price and say yes | `api.claudeghostwriter.com`, run by the plugin's author | the files listed on screen (manuscript or interior PDF, EPUB, front cover art), the options and listing texts you approved, your AI-disclosure answers. Like any HTTPS request it also carries your IP address and the `User-Agent: ghost-writer-export-kdp` header |
+| `/ghost-writer:export-kdp`, after you say yes | `api.claudeghostwriter.com`, run by the plugin's author | the files listed on screen (manuscript or interior PDF, EPUB, front cover art), the options and listing texts you approved, your AI-disclosure answers; your email only if you type it, to send and recover the pack. Like any HTTPS request it also carries your IP address and the `User-Agent: ghost-writer-export-kdp` header |
 | `/ghost-writer:resume`, `/ghost-writer:session-start`, `/ghost-writer:export-kdp status` — **only if** a KDP job exists in `kdp/.job.json` | `api.claudeghostwriter.com` | the job id and job token, to read the job's status. No book content |
 | `/ghost-writer:export-kdp recover` | `api.claudeghostwriter.com` | the email address you type |
-| Paying for a KDP Ready Pack | Stripe (merchant of record) | your payment details; Stripe gives the service your email, used only to send and recover the pack |
 | `/ghost-writer:site`, first build with the badge on | `claudeghostwriter.com` | one download of the badge image (your IP address and the client's User-Agent, as in any web request) |
 | `/ghost-writer:gallery` | GitHub (`simonediroma/claudeghostwriter.com`) | the book entry you approved, as a public pull request or issue |
 | `/ghost-writer:podcast` | GitHub (sample libraries, optional music styles); ElevenLabs only if you choose it | nothing about you for the downloads; the episode scripts for ElevenLabs |
 
 Retention and details: [PRIVACY.md](PRIVACY.md).
 
-**The plugin's own promotion in results and in what you publish.** Some outputs promote the plugin author's own paid service or website, including content you publish (your book's website and README):
-- `/ghost-writer:finish` and `/ghost-writer:manuscript-final` end with one line suggesting the paid KDP Ready Pack (`/ghost-writer:export-kdp`); `/ghost-writer:help` lists it as a paid service; `resume` and `session-start` mention a KDP job only if you started one.
+**The plugin's own promotion in results and in what you publish.** Some outputs promote the plugin author's own service or website, including content you publish (your book's website and README):
+- `/ghost-writer:finish` and `/ghost-writer:manuscript-final` end with one line suggesting the free KDP Ready Pack (`/ghost-writer:export-kdp`); `/ghost-writer:help` lists it; `resume` and `session-start` mention a KDP job only if you started one.
 - `/ghost-writer:site` puts a "Written with Ghost Writer" badge linking to claudeghostwriter.com in the footer of the book's website (on by default, said once; `site.yaml → badge: false` removes it).
 - `/ghost-writer:gallery` offers the same badge for your book's README, and adds it only if you say yes.
 
