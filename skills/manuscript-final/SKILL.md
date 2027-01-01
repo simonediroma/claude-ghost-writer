@@ -188,4 +188,4 @@ Then say:
 >
 > When you're ready to share with beta readers, run `/ghost-writer:export-pdf` to generate a clean, readable PDF.
 >
-> Ready for Amazon? `/ghost-writer:export-kdp` builds a KDP Ready Pack (paid service, price shown before anything is sent, free preview first).
+> Ready for Amazon? `/ghost-writer:export-kdp` builds a free KDP Ready Pack: print-ready paperback, cover, Kindle eBook, checklist.

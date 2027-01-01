@@ -6,7 +6,7 @@ Ghost Writer is an open-source plugin for Claude Code. This policy explains what
 
 ## Data collection
 
-The plugin itself does **not** collect, store, transmit or sell any personal data. It has no analytics, telemetry, tracking or accounts. The only server involved is the optional, paid KDP Ready Pack service described below, used only when you ask for it.
+The plugin itself does **not** collect, store, transmit or sell any personal data. It has no analytics, telemetry, tracking or accounts. The only server involved is the optional KDP Ready Pack service described below, used only when you ask for it.
 
 ## Where your data lives
 
@@ -21,9 +21,9 @@ The plugin runs inside Claude Code. The text you write and the files the plugin 
 - **Podcast** (`/ghost-writer:podcast`): text-to-speech runs offline (Piper). On first use, some optional music features download free sample libraries (e.g. VCSL, Growlybass) from GitHub. These downloads contain no data about you.
 - **Website and podcast feed** (`/ghost-writer:site`, `/ghost-writer:podcast`): content is published only if you choose to push it to a host you choose (e.g. GitHub Pages). That host's privacy policy then applies.
 
-## Optional paid service: KDP Ready Pack
+## Optional online service: KDP Ready Pack
 
-`/ghost-writer:export-kdp` is the only feature that sends your files to a server run by the Ghost Writer author, and only after you see the price and say yes. It sends the files listed on screen (manuscript or interior PDF, EPUB, front cover art) and the options and listing texts you approved, to build a free preview and, if you pay, your KDP Ready Pack. Your files and the preview are deleted 7 days after the upload. If you don't buy, the job record (options and listing texts, no files) is deleted after 30 days. A paid pack is kept for 12 months so you can download it again. Payment is handled by Stripe (merchant of record), which receives your payment details under its own privacy policy and gives the service the email address you paid with: it is used only to send you the pack's download link, to remind you before the pack is deleted, and to send your links again when you ask (`/ghost-writer:export-kdp recover`). The job token that gives access to your pack is stored only in `kdp/.job.json` in your project, which is excluded from git.
+`/ghost-writer:export-kdp` is the only feature that sends your files to a server run by the Ghost Writer author, and only after you say yes. It sends the files listed on screen (manuscript or interior PDF, EPUB, front cover art) and the options and listing texts you approved, to build a preview and, when you ask for it, your KDP Ready Pack. Your files and the preview are deleted 7 days after the upload. If you don't ask for the pack, the job record (options and listing texts, no files) is deleted after 30 days. The pack is kept for 12 months so you can download it again. An email address is optional: it is used only to send you the pack's download link, to remind you before the pack is deleted, and to send your links again when you ask (`/ghost-writer:export-kdp recover`), and it is deleted when the pack expires. For statistics the service keeps, without titles, names or addresses, the country, language, trim size, formats and dates of each job. Packs bought before 2027 were paid through Stripe; their order record is kept until you ask for its deletion. The job token that gives access to your pack is stored only in `kdp/.job.json` in your project, which is excluded from git.
 
 ## Other requests to the Ghost Writer servers
 
@@ -33,7 +33,7 @@ The plugin runs inside Claude Code. The text you write and the files the plugin 
 
 ## Third-party services
 
-Apart from the optional KDP Ready Pack above, the plugin needs no API keys and no paid services. Any third-party tool you install yourself (e.g. ffmpeg, Pandoc, ACE-Step) is covered by its own license and policy.
+Apart from the optional KDP Ready Pack above, the plugin needs no API keys. Any third-party tool you install yourself (e.g. ffmpeg, Pandoc, ACE-Step) is covered by its own license and policy.
 
 ## Changes
 

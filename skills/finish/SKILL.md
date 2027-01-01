@@ -164,4 +164,4 @@ Then say:
 >
 > The book is done.
 >
-> Ready for Amazon? `/ghost-writer:export-kdp` builds a KDP Ready Pack (paid service, price shown before anything is sent, free preview first).
+> Ready for Amazon? `/ghost-writer:export-kdp` builds a free KDP Ready Pack: print-ready paperback, cover, Kindle eBook, checklist.
