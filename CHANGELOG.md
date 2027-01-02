@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0] — 2027-01-02
+
+Nothing breaks: the plugin id (`ghost-writer`), every command and existing book projects work as before. The major version marks the free KDP export and the new listing name.
+
+### Changed
+
+- **The Amazon KDP export is free** (since 1.11.0): `/ghost-writer:export-kdp` builds the KDP Ready Pack at no cost. The plugin's description now says so.
+- Listing renamed from "Ghost Writer for Claude" to "Ghost Writer": no Anthropic trademark in the plugin's display name.
+- Description: says what the plugin does, step by step; it still says where the plugin promotes itself.
+- `plugin.json`: documentation, support and terms links for the directory listing (now documented as listing fields).
+
 ## [1.11.0] — 2027-01-01
 
 ### Changed
