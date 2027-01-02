@@ -1,8 +1,8 @@
 {
   "name": "ghost-writer",
   "displayName": "Ghost Writer",
-  "description": "Write a novel, memoir or nonfiction book chapter by chapter with its author: interview, draft, hostile critique, integration of the author's answers, then a manuscript ready for editors or Amazon KDP. Own promotion: /ghost-writer:site puts a \"Written with Ghost Writer\" badge linking to claudeghostwriter.com in the footer of the book's published website (on by default, badge: false removes it); /ghost-writer:gallery offers the same badge for the book's README (only on yes); finish and manuscript-final suggest the free KDP Ready Pack (built online, after your OK) in one line.",
-  "version": "1.11.1",
+  "description": "Write a novel, memoir or nonfiction book chapter by chapter with its author: interview, draft, hostile critique, integration of the author's answers, then the final manuscript. Includes a free Amazon KDP export: /ghost-writer:export-kdp turns the finished book into print-ready paperback interior, full wrap cover, Kindle EPUB and upload checklist (built on the Ghost Writer servers, only after your OK). Own promotion: /ghost-writer:site puts a \"Written with Ghost Writer\" badge linking to claudeghostwriter.com in the footer of the book's published website (on by default, badge: false removes it); /ghost-writer:gallery offers the same badge for the book's README (only on yes); finish and manuscript-final suggest the KDP export in one line.",
+  "version": "2.0.0",
   "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Simone Razzano",
