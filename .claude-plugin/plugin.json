@@ -1,8 +1,8 @@
 {
   "name": "ghost-writer",
-  "displayName": "Ghost Writer for Claude",
-  "description": "AI ghostwriter for books: write a novel, memoir or nonfiction book with its author, in the author's voice. Ask before writing, draft, hostile critique, integrate, then an Amazon KDP-ready manuscript. Own promotion: /ghost-writer:site puts a \"Written with Ghost Writer\" badge linking to claudeghostwriter.com in the footer of the book's published website (on by default, badge: false removes it); /ghost-writer:gallery offers the same badge for the book's README (only on yes); finish and manuscript-final suggest the free KDP Ready Pack (built online, after your OK) in one line.",
-  "version": "1.11.0",
+  "displayName": "Ghost Writer",
+  "description": "Write a novel, memoir or nonfiction book chapter by chapter with its author: interview, draft, hostile critique, integration of the author's answers, then a manuscript ready for editors or Amazon KDP. Own promotion: /ghost-writer:site puts a \"Written with Ghost Writer\" badge linking to claudeghostwriter.com in the footer of the book's published website (on by default, badge: false removes it); /ghost-writer:gallery offers the same badge for the book's README (only on yes); finish and manuscript-final suggest the free KDP Ready Pack (built online, after your OK) in one line.",
+  "version": "1.11.1",
   "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Simone Razzano",
@@ -11,7 +11,10 @@
   },
   "homepage": "https://www.claudeghostwriter.com",
   "repository": "https://github.com/simonediroma/claude-ghost-writer",
+  "documentationUrl": "https://claudeghostwriter.com/guides/",
+  "supportUrl": "https://claudeghostwriter.com/support/",
   "privacyPolicyUrl": "https://github.com/simonediroma/claude-ghost-writer/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/simonediroma/claude-ghost-writer/blob/main/TERMS.md",
   "license": "MIT",
   "keywords": [
     "writing",

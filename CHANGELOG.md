@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.11.1] — 2027-01-02
+
+### Changed
+
+- Listing renamed from "Ghost Writer for Claude" to "Ghost Writer": no Anthropic trademark in the plugin's display name. The plugin id (`ghost-writer`) and every command stay the same.
+- Description: says what the plugin does, step by step; the notice about its own promotion is unchanged.
+- `plugin.json`: documentation, support and terms links for the directory listing (now documented as listing fields).
+
 ## [1.11.0] — 2027-01-01
 
 ### Changed
